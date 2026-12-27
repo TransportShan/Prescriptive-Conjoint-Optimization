@@ -1,0 +1,144 @@
+\section{Reducing the number of common directions}\label{app:directions}
+
+A line may contain just $M$ products even when the number of unidentified directions $\nu$ is large. How many rows must a common linear map retain to preserve the value of every such line?
+
+Let $\bs T\in\R^{r_{\mathrm{agg}}\times\nu}$ be a common matrix. Replace $\bs B_{\mathcal I}\bs\alpha=\bs0$ by $\bs T\bs B_{\mathcal I}\bs\alpha=\bs0$ and define
+\begin{equation}\label{eq:WT}
+ \mathcal W_{\bs T}(\mathcal I)=
+ \{\bs\alpha\ge0:\ee^\top\bs\alpha=1,\
+                      \bs T\bs B_{\mathcal I}\bs\alpha=\bs0\}.
+\end{equation}
+The new equations can enlarge the set of feasible weights. In the original utility space, this amounts to restricting the customer to $\bs\xi\in\im(\bs T^\top)$, which gives an upper bound on the worst-case utility. Each row added to $\bs T$ can tighten that bound. Aggregation hierarchies use a related construction \citep{Mueller2022}.
+
+Fix a line $\mathcal I$ of size $M$ and write $\bs C=\bs T\bs B_{\mathcal I}$. The products that can carry positive weight in the two systems form the sets
+\[
+ \mathcal I_+=
+ \bigcup_{\bs\alpha\in\mathcal W(\mathcal I)}\supp(\bs\alpha),
+ \qquad
+ \mathcal I_+^{\bs T}=
+ \bigcup_{\bs\alpha\in\mathcal W_{\bs T}(\mathcal I)}\supp(\bs\alpha).
+\]
+An empty polytope has an empty support union. Every original weight vector is feasible in the relaxation, so
+$\mathcal I_+\subseteq\mathcal I_+^{\bs T}$.
+
+\begin{theorem}[Common maps and exact local restoration]\label{thm:directions}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For a finite rational projected catalog, there exists a common rational matrix $\bs T$ with at most $\min(M,\nu)$ rows such that
+\[
+ \mathcal W_{\bs T}(\mathcal I)=\mathcal W(\mathcal I)
+ \qquad\text{for every }\mathcal I\subseteq[J]\text{ with }|\mathcal I|\le M.
+\]
+Consequently, the map preserves the value of each such line for every vector of intercepts.
+\item For every $M\ge1$, there is a rational instance of MPC-CA with common survey equations, $\nu=M$, and one customer for which $\IP=0$. The relaxed optimal SOC equals one for every real common map $\bs T$ of rank less than $M$.
+\item Let $\bs B_{\mathcal I}$ and $\bs T$ be rational. If we may append any rational rows from $\row(\bs B_{\mathcal I})$ to $\bs C$, the minimum number of rows that recover the entire polytope of normalized weights is
+\begin{equation}\label{eq:localrows}
+ \rank(\bs B_{\mathcal I_+})
+ -\rank((\bs T\bs B)_{\mathcal I_+})
+ +\Ind\{\mathcal I_+^{\bs T}\ne\mathcal I_+\}.
+\end{equation}
+We take the rank of an empty matrix to be zero. For $M\ge2$, the minimum is at most $M-1$, and some instances with a common questionnaire attain this bound. For $M=1$, at most one row is needed.
+\end{enumerate}
+\end{theorem}
+
+Part (i) establishes existence by preserving rank, as in the truncation of represented matroids \citep{Lokshtanov2018}. Part (ii) shows that the rank bound is sharp even for the purchase objective on a full Cartesian catalog. Part (iii) gives the exact row count for recovering all feasible weights on one fixed line. The results concern integer lines. The strength of fractional formulations and the cost of computing a useful map are separate questions.
+
+\subsection{Proof of part (i)}\label{app:prop:dimupper}
+\begin{proof}
+For $\nu\le M$, the identity map suffices. Otherwise take a matrix with $M$ rows. The columns associated with any subset of at most $M$ products span a space of dimension at most $M$. Some linear map into $\R^M$ is injective on that space. Consequently, at least one maximal-rank minor of a mapped basis is a nonzero polynomial in the entries of $\bs T$.
+
+Choose one such polynomial for each nonzero span. There are finitely many, so their product is a nonzero polynomial. It is nonzero on a nonempty open set, which contains a rational point. The corresponding rational map preserves the rank of every relevant span. Hence
+$\ker(\bs T\bs B_{\mathcal I})=\ker(\bs B_{\mathcal I})$
+for every relevant subset. Intersecting the two kernels with the unit simplex gives the result.
+\end{proof}
+
+\subsection{Proof of part (ii)}\label{app:thm:dimlower}
+
+\begin{proof}
+Use four attributes with levels
+\[
+ \{A_0,A_1,\ldots,A_M,A_*\},\quad
+ \{B_0,\ldots,B_M\},\quad
+ \{C_0,\ldots,C_M\},\quad
+ \{D_0\}.
+\]
+The catalog has $L=3M+5$ levels and $J=(M+2)(M+1)^2$ products. Fix the four baseline partworths at $-1/10$ and add the following comparisons.
+\begin{align*}
+ &(A_i,B_0,C_0,D_0)-(A_0,B_0,C_i,D_0),&&i\in[M],\\
+ &(A_0,B_i,C_0,D_0)-(A_0,B_{i-1},C_i,D_0),&&i\in[M],\\
+ &(A_*,B_M,C_0,D_0)-(A_0,B_0,C_0,D_0).&&
+\end{align*}
+In the homogeneous system, choose the projection of level $C_i$ to be the $i$th unit vector. The level projections are then
+\[
+ A_i:\bs e_i,\quad C_i:\bs e_i,\quad
+ B_i:\sum_{j=1}^i\bs e_j,\quad A_*:-\ee .
+\]
+All baseline projections are zero. These relations determine every other homogeneous coordinate from the $M$ coordinates of the $C_i$ levels. Thus the questionnaire has rank $2M+5$ and nullity $M$.
+
+Set
+\[
+ C_{\det}=M!\,3^{M-1},\qquad C_{\mathrm{pen}}=C_{\det}+1.
+\]
+Set the particular partworths of $A_i$ and $A_*$ to $13/10$. Assign $-1/10-C_{\mathrm{pen}}$ to each nonbaseline level $B_i$ and $C_i$, and keep the baseline partworths at $-1/10$. Using this vector to compute all responses ensures that the preference set is nonempty.
+
+The $M+1$ principal products use one of $A_i,A_*$ and all other baselines. Their intercepts are one, and their projections are
+$\bs e_1,\ldots,\bs e_M,-\ee$.
+The all-baseline product has intercept $-2/5$ and zero projection. Every remaining product has intercept at most $1-C_{\mathrm{pen}}$. All projection entries are integers of absolute value at most three.
+
+Consider a positive circuit on $k\le M$ products. A singleton has zero projection and hence a negative intercept, since every principal product has a nonzero projection. For $k\ge2$, minimality rules out a zero column. The principal products require all $M+1$ columns for a positive dependence, so the circuit must include a penalized auxiliary product.
+
+The circuit matrix has rank $k-1$. Choose $k-1$ independent rows. Their signed maximal minors give a nonzero integer kernel vector. Minimality allows us to orient it so that all entries are positive. The determinant expansion bounds each entry by $(k-1)!\,3^{k-1}$. After normalization, each weight is at least
+\[
+ \frac{1}{k!\,3^{k-1}}\ge\frac{1}{C_{\det}}.
+\]
+The auxiliary product receives at least this weight, and every intercept is at most one. The weighted utility is therefore at most
+\[
+ 1-\frac{C_{\mathrm{pen}}}{C_{\det}}<0.
+\]
+Every circuit on an $M$-product line has strictly negative weighted utility. If no balancing weights exist, the value is $-\infty$. Equation~\eqref{eq:certificatevalue} gives $\IP=0$.
+
+Now take $\rank(\bs T)<M$. The convex hull of the mapped $M+1$ principal vectors contains the origin. By Carath\'eodory's theorem in the mapped span, a convex combination of at most $M$ principal vectors equals zero. Each has intercept one, so the weighted utility in the relaxation is one. Adding distinct products to complete an $M$-product line preserves that value. The relaxed optimal share is therefore one.
+\end{proof}
+
+\subsection{Proof of part (iii)}\label{app:thm:localrows}
+We first identify the face containing the feasible weights, following the idea of facial reduction \citep{WakiMuramatsu2009}.
+
+\begin{lemma}[One exposing row]\label{lem:expose}
+There is a column vector $\bs f$ with $\bs f^\top\in\row(\bs B_{\mathcal I})$ such that
+$f_j=0$ on $\mathcal I_+$ and $f_j>0$ on $\mathcal I\setminus\mathcal I_+$.
+If $\bs B_{\mathcal I}$ is rational, we may choose $\bs f$ rational.
+\end{lemma}
+\begin{proof}
+Fix $j\notin\mathcal I_+$. A nonnegative kernel vector with positive $j$th coordinate could be normalized to give feasible weights. Thus the system
+$\bs B_{\mathcal I}\bs x=\bs0$, $\bs x\ge0$, $x_j=1$
+is infeasible. It follows that $-\bs b_j$ lies outside the closed polyhedral cone generated by the other columns. Separation gives a vector $\bs f^{\,j}$ with $(\bs f^{\,j})^\top\in\row(\bs B_{\mathcal I})$ whose entries are nonnegative and whose entry at $j$ is strictly positive.
+
+For every active coordinate $i$, some feasible vector has $\alpha_i>0$. This vector is orthogonal to $\bs f^{\,j}$. Nonnegativity therefore gives $f_i^{\,j}=0$. Summing the separating rows over the inactive coordinates gives the required signs. When every coordinate is active, take the zero row. Rational data allow us to choose rational separating rows.
+\end{proof}
+
+\begin{proof}[Proof of the row count in part (iii)]
+Suppose the support unions differ. Add the row $\bs f^\top$ from Lemma~\ref{lem:expose}. Nonnegativity and $\bs f^\top\bs\alpha=0$ force the inactive coordinates to zero. On $\mathcal I_+$, complete the row space of $\bs C$ to that of $\bs B_{\mathcal I}$, restricting both matrices to this support. The rank difference in \eqref{eq:localrows} gives the number of rows needed for this step. The resulting system enforces all the original balance equations. When the support unions agree, we can omit the exposing row. This proves the upper bound.
+
+To prove necessity, first assume $\mathcal I_+$ is nonempty. For each active coordinate, choose a feasible weight vector that is positive there. Their average is strictly positive on $\mathcal I_+$. For any intermediate row matrix $\bs A$ with
+$\row(\bs C)\subseteq\row(\bs A)\subseteq\row(\bs B_{\mathcal I})$,
+the normalized weight polytope on this support has dimension
+\[
+ |\mathcal I_+|-\rank(\bs A_{\mathcal I_+})-1.
+\]
+The average lies in the relative interior. Its scalar product with the normalization row is one and with each balance row is zero. Thus the normalization adds one independent equation, and recovering the original dimension requires at least the stated rank difference.
+
+When the support unions differ, suppose we append exactly this many rows and denote them by $\bs E$. Their restrictions to $\mathcal I_+$ must be independent modulo the row space of $\bs C_{\mathcal I_+}$. If the final polytope has the required support, Lemma~\ref{lem:expose} applied to the final matrix gives an exposing row
+$\bs f^\top=\bs a^\top\bs C+\bs b^\top\bs E$.
+The row vanishes on $\mathcal I_+$. Independence implies $\bs b=\bs0$ and hence $\bs f^\top$ belongs to $\row(\bs C)$. Every nonnegative row in this space vanishes on $\mathcal I_+^{\bs T}$, including the coordinates where the exposing row must be strictly positive. This contradiction establishes the need for one extra row.
+
+If $\mathcal I_+$ is empty, the original normalized kernel is empty. When the relaxed kernel is empty as well, the two systems already agree. Otherwise a single strictly positive exposing row is necessary and sufficient, as in \eqref{eq:localrows}.
+
+To bound the row count in terms of the line size, observe that a nonempty active support gives
+$\rank(\bs B_{\mathcal I_+})\le|\mathcal I_+|-1$.
+When the supports agree, the count is at most $M-1$. Otherwise $\mathcal I_+$ is a proper subset of $\mathcal I$ and the rank difference plus one is at most $|\mathcal I_+|\le M-1$. An empty original support requires at most one row, which meets the same bound for $M\ge2$.
+
+To attain the bound, use the construction of Theorem~\ref{thm:directions}(ii) with $M-1$ free directions. Select the $M$ principal vectors $\bs e_1,\ldots,\bs e_{M-1},-\ee$ and start with an empty map. All $M$ products are active and their rank is $M-1$. Equation~\eqref{eq:localrows} therefore requires $M-1$ rows.
+\end{proof}
+
+For a candidate line in the relaxed master, first compute the original and relaxed active supports. If they differ, add an exposing row. Complete the balance row space on the original support. Each new row has the form $(\bs h^{\mathrm{add}})^\top\bs B_{\mathcal I}$, so we can append $(\bs h^{\mathrm{add}})^\top$ to the common map and repeat the procedure at later candidates.
+
+The global upper bound from the relaxation applies to the original problem. Evaluating a candidate under the original balance equations gives a lower bound. The benchmark retains all directions.

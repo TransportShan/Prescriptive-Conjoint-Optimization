@@ -1,0 +1,218 @@
+\section{Pilot studies of the solution method}\label{sec:pilots}
+
+In the eight instances in Table~\ref{tab:pilotComparisons}, activating the purchase weights left the guaranteed share unchanged in every instance. It closed six additional gaps by tightening the upper bound. This comparison separates the effect of finding a better line from that of bounding the best attainable share.
+
+We used these studies to choose the search procedure. Some instances also appear in the main experiment. Each study has its own sample and time budget. The performance summaries exclude the four-anchor cases ($K=4$). The index $T$ identifies a partworth matrix. Within each matrix, both the customer samples and the questionnaires are nested.
+
+\subsection{Formulations and starting solutions}
+
+For each method, let $\underline F$ denote the independently verified share and $\overline F$ its upper bound. We report $100\max(0,\overline F-\underline F)/\overline F$ when $\overline F>0$ and zero when both bounds are zero. The October 31 comparisons used $\overline F-\underline F\leq 2\times10^{-7}$ for numerical closure. This criterion accepts numerical solver bounds. The earlier studies used their respective tests for verified optimality.
+
+We first compared two representations of a line under a short time limit. At $T=0$, we combined $N\in\{30,50\}$, $M\in\{2,3\}$ and $K\in\{10,30\}$. The basic slot model assigns a product to each position and permits repetitions. We removed duplicate products and filled the vacant positions with distinct products. Every previously guaranteed purchase remains guaranteed, and the new products may secure others. The slot model yielded a higher share and a smaller gap than the full catalog model on all eight instances (Table~\ref{tab:pilotForms}). Each model received 22 seconds for loading, construction, and search, followed by up to four seconds for verification. The largest overrun was 0.276 seconds.
+
+\begin{table}[!htbp]
+\centering
+\caption{Product representations and starting solutions under short time limits}
+\label{tab:pilotForms}
+\begingroup\linespread{1.03}\small\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Method & $n$ & $\underline F$ (\%) & $\overline F$ (\%) & Gap (\%) & Closed & Time (s) \\
+\midrule
+\multicolumn{7}{l}{\textit{A. Two formulations, 22 seconds plus separate verification}} \\
+Full catalog MILP & 8 & 10.58 & 99.50 & 89.42 & 0 & 22.08 \\
+Basic slot MILP & 8 & 69.75 & 89.58 & 20.82 & 2 & 22.05 \\
+\midrule
+\multicolumn{7}{l}{\textit{B. Six formulations and two additional starts, 25 seconds}} \\
+Basic slots & 4 & 49.67 & 76.33 & 27.00 & 2 & 15.55 \\
+Grouped slots & 4 & 49.67 & 76.33 & 27.00 & 2 & 12.38 \\
+Activated slots & 4 & 49.67 & 74.67 & 25.00 & 3 & 3.52 \\
+Projected slots & 4 & 63.67 & 74.67 & 11.00 & 3 & 7.91 \\
+Activated full catalog & 4 & 49.67 & 76.33 & 27.00 & 2 & 13.00 \\
+Projected full catalog & 4 & 47.17 & 76.33 & 30.00 & 2 & 16.96 \\
+Structural search only & 4 & 72.17 & 100.00 & 27.83 & 0 & 2.40 \\
+Structural search and activated slots & 4 & 72.17 & 74.67 & 2.50 & 3 & 4.89 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\textit{Notes.} We report arithmetic means for $\underline F$, $\overline F$, and the relative gap. Closed counts numerical closures. Time gives the median across all runs, including those with open gaps. Panel A covers input, model construction, search, and verification. Panel B also includes startup. Structural search returns a feasible line and uses $\overline F=1$.\end{minipage}
+\endgroup
+\end{table}
+
+On four other $M=3$ instances, we gave each of six formulations 25 seconds. We ranked the formulations by mean upper bound and broke ties by mean feasible share. We also ran structural search on its own and used its line to start the activated model. At $(N,T,K)=(50,1,24)$, structural search guaranteed 45 purchases. The projected slot model secured 28, and the other five formulations secured none when started from scratch. The activated model kept its upper bound of 50 even when it started from the better line.
+
+\subsection{Gap closure under alternative search procedures}
+
+Table~\ref{tab:pilotComparisons} compares three experiments at $M=3$ covering 12 distinct instances. We ran one instance at a time on a single thread. Each run started afresh.
+
+\begin{table}[!htbp]
+\centering
+\caption{Bounds and gap closure by initialization, choice of master, and cuts}
+\label{tab:pilotComparisons}
+\begingroup\linespread{1.03}\small\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Method & $n$ & $\underline F$ (\%) & $\overline F$ (\%) & Gap (\%) & Closed & Time (s) \\
+\midrule
+\multicolumn{7}{l}{\textit{A. Confirmation on eight cases, 75 seconds of algorithm time}} \\
+Scenario LBBD & 8 & 78.00 & 97.19 & 19.43 & 2 & 73.11 \\
+Projected slots first & 8 & 78.00 & 78.75 & 0.91 & 7 & 3.12 \\
+Activated slots first & 8 & 78.00 & 78.00 & $<0.01$ & 8 & 2.01 \\
+Customer count bound first & 8 & 78.00 & 79.17 & 1.40 & 6 & 3.29 \\
+Activated slots with a MIP start & 8 & 77.75 & 79.27 & 1.68 & 6 & 2.67 \\
+\midrule
+\multicolumn{7}{l}{\textit{B. Choice of master problem, 75 seconds of algorithm time}} \\
+Activated slots first & 10 & 80.73 & 82.40 & 1.67 & 8 & 6.03 \\
+Direct projected cuts & 10 & 80.33 & 83.40 & 3.07 & 7 & 3.27 \\
+Strengthened projected cuts & 10 & 80.33 & 83.40 & 3.07 & 7 & 3.10 \\
+\midrule
+\multicolumn{7}{l}{\textit{C. Product space cuts, 60 seconds for the entire process}} \\
+Scenario LBBD & 10 & 86.60 & 98.44 & 12.04 & 3 & 54.36 \\
+Capacity cuts enabled & 10 & 86.80 & 97.83 & 11.20 & 4 & 54.38 \\
+Capacity and joint cuts enabled & 10 & 86.80 & 97.83 & 11.20 & 4 & 54.34 \\
+Activated slots first & 10 & 86.80 & 88.47 & 1.67 & 8 & 23.55 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\textit{Notes.} The columns give the means of $\underline F$, $\overline F$, and the relative gap, the number of closures, and the median elapsed time across all runs. The limits in panels A and B include checks during the search. Panel C also counts process startup and return. Some instances occur in several panels. A gap below $0.01\%$ may reflect the numerical margin on an upper bound.\end{minipage}
+\endgroup
+\end{table}
+
+Panel A uses eight instances distinct from the four used above. We compared the scenario formulation of logic-based Benders decomposition (LBBD) with three ways of initializing the search. We also supplied a line from structural search as a mixed-integer programming (MIP) start. When started from scratch, the activated slot model could use up to 20 of the 75 seconds. If the gap remained open, LBBD took the verified line and upper bound as its starting point. The mean upper bound fell from 97.19\% to 78.00\%. The slot model closed six gaps and the subsequent search closed the other two. Matching integer counts explained five of the six closures for the customer count method, including one line that served every customer. The comparison uses the specified stopping rule and excludes three completed runs of an earlier version that omitted this test.
+
+At $(50,6,9)$ the activated model closed the gap in 8.55 seconds when started from scratch. With a MIP start, it took 73.38 seconds and returned $\underline F=0.76$ and $\overline F\simeq0.80$. We then kept the line as a lower bound and let the solver choose its first solution. This variant closed the gap in 9.88 seconds and closed two of the three instances we tested. At $(30,0,30)$, the original LBBD served every customer in 4.22 seconds. Starting with the activated slot model took 21.51 seconds.
+
+Panel B adds two instances to the previous eight. We compared activation followed by LBBD with two methods that separate projected customer cuts directly in a slot master. One of these methods changed both the separation point and the cut coefficients. Each direct method closed seven gaps. At $(50,0,30)$, both returned $[\underline F,\overline F]=[0.86,1]$. The two-stage method closed the gap at 0.90. On the four instances that reached the second stage, we then gave all 75 seconds to the activated slot model. It left all four gaps open. Continuing the search had closed two of them.
+
+Panel C includes all process costs in the 60-second limit. Turning on capacity separation raised the number of closures from three to four. The solver added no capacity inequalities in these runs. It added 96 joint cuts at $(30,3,8)$ and five at $(50,1,30)$. In both instances the final bounds were no better than with capacity separation alone. On the four instances with $K\leq9$, activation and the original LBBD attained the same feasible shares. Tighter upper bounds closed all four gaps with activation. The original LBBD left all four open.
+
+\subsection{Upper bounds from the relaxation and the full catalog}
+
+In the basic slot relaxation, a fractional purchase indicator allows slack in a customer's dual constraints. Grouping levels by attribute removes some of the slack. Activation sets the sum of the weights equal to the purchase indicator. At $(30,0,6)$, this reduced the relaxation value from 0.99743 to 0.73333, the share attained by a feasible line. At $(50,1,24)$, all three slot relaxations gave one. Table~\ref{tab:pilotRoot} lists all root solves in this comparison.
+
+\begin{table}[!htbp]
+\centering
+\caption{Root relaxation values under an eight-second limit}
+\label{tab:pilotRoot}
+\begingroup\linespread{1.03}\small\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$N$ & $T$ & $K$ & Basic slots & Grouped slots & Activated slots & Activated catalog \\
+\midrule
+30 & 0 & 6 & 1.00000 & 0.99743 & 0.73333 & 0.73333 \\
+50 & 4 & 7 & 1.00000 & 0.99809 & 0.64000 & 0.64000 \\
+30 & 3 & 8 & 1.00000 & 0.99930 & 0.86667 & 0.86667 \\
+50 & 6 & 9 & 1.00000 & 0.99909 & 0.82000 & --- \\
+50 & 1 & 24 & 1.00000 & 1.00000 & 1.00000 & --- \\
+30 & 0 & 30 & 1.00000 & 1.00000 & 1.00000 & --- \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\textit{Notes.} All six instances have $M=3$. The entries give optimal LP values on the unit scale. A dash marks an incomplete solve.\end{minipage}
+\endgroup
+\end{table}
+
+A four-instance comparison of projection methods allowed 12 seconds per solve. At $(50,6,9)$, stronger cuts lowered the numerical upper bound from about 0.8200 to 0.7945. The two integer algorithms closed the same number of gaps in panel B of Table~\ref{tab:pilotComparisons}.
+
+On the ten instances in panel C, we paired structural search with a test for customers who could reject the entire catalog. The two steps shared a 20-second process limit. They replaced the slot model and LBBD in this experiment. For each exclusion, we verified in rational arithmetic that one feasible utility vector made every product strictly unattractive. The test ruled out 39 customer occurrences. The bounds met on four instances. Two lines already served every customer. In the two instances with $K=6$, excluding eight and 18 customers reduced the upper bounds to the attained shares of $22/30$ and $32/50$.
+
+\subsection{Search procedures on development and held-out instances}
+
+The October 14 study compared 14 procedures in 108 runs (Table~\ref{tab:pilotEarly}). We paired $N=30,T=6$ and $N=50,T=7$ with $M\in\{2,3\}$ and $K\in\{24,30\}$. The 48 held-out runs used panels $T=10,11$ with both customer counts and both questionnaire lengths at $M=3$.
+
+\begin{table}[!htb]
+\centering
+\caption{Development and held-out instances with 60 seconds for search}
+\label{tab:pilotEarly}
+\begingroup\linespread{1.03}\small\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Development} & \multicolumn{4}{c}{Held out} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Method & $n$ & Hit & Cl. & $\underline F$ (\%) & $n$ & Hit & Cl. & $\underline F$ (\%) \\
+\midrule
+Full catalog MILP & 8 & 3 & 1 & 85.08 & 8 & 2 & 0 & 77.83 \\
+Grouped slots & 8 & 2 & 1 & 82.42 & --- & --- & --- & --- \\
+Activated slots & 8 & 3 & 1 & 86.58 & --- & --- & --- & --- \\
+Projected slots & 8 & 4 & 1 & 87.50 & 8 & 2 & 0 & 81.17 \\
+Scenario cuts & 8 & 6 & 5 & 86.08 & --- & --- & --- & --- \\
+Capacity Benders & 8 & 5 & 3 & 83.08 & --- & --- & --- & --- \\
+Structure-specific dispatch & 8 & 6 & 6 & 86.08 & 8 & 4 & 3 & 78.50 \\
+Cumulative formulation & 4 & 0 & 0 & 54.50 & --- & --- & --- & --- \\
+Structural search & 8 & 7 & 1 & 90.08 & --- & --- & --- & --- \\
+Compact model with seed & 8 & 7 & 1 & 90.08 & --- & --- & --- & --- \\
+Compact model without seed & 8 & 4 & 1 & 87.50 & --- & --- & --- & --- \\
+Scenario LBBD with search & 8 & 7 & 5 & 90.08 & 8 & 7 & 4 & 86.50 \\
+Scenario LBBD without seed & 8 & 6 & 5 & 88.50 & --- & --- & --- & --- \\
+Scenario LBBD without pair moves & 8 & 7 & 5 & 90.08 & --- & --- & --- & --- \\
+Certificate pool & --- & --- & --- & --- & 8 & 1 & 0 & 76.33 \\
+Signed anchors & --- & --- & --- & --- & 4 & 3 & 0 & 91.17 \\
+Exact anchor search & --- & --- & --- & --- & 4 & 3 & 1 & 91.17 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\textit{Notes.} The two blocks use different sets of eight instances. Hit counts runs that attained the highest verified share observed for that instance in the study. Cl.\ counts runs that met the study's test for optimality. $\underline F$ is the mean share of the best lines found by the deadline. A dash marks a method omitted from that study. Procedures with four runs apply at $K=30$.\end{minipage}
+\endgroup
+\end{table}
+
+We set the targets in Table~\ref{tab:pilotEarly} after each study. A line qualified if the method found it within 60 seconds and it passed the subsequent check in the original utility space. We timed the search separately from this common check. On the four held-out instances with $K=30$, scenario LBBD with structural search closed all four gaps. At $K=24$ every method left the gaps open. At $(30,10,24)$ the same LBBD variant secured 23 purchases, one fewer than the full catalog MILP.
+
+On the original eight instances, starting the scenario method from a line found by structural search raised the final share twice, left it unchanged five times, and reduced it once. At $(N,M,T,K)=(50,3,7,30)$ the search served 47 customers with structural initialization and 48 when started from scratch. The compact model gained on four instances and tied on four. None of the 124 two-product exchanges improved a line. Removing those moves left the final shares unchanged on all eight instances.
+
+The 30-second root comparisons involved 24 LP solves. The activated and projected slot relaxations each reached eight optima. The joint-slot Dantzig--Wolfe formulation established four. For the other four, we used the domain bound of one because the restricted master alone gives no upper bound on the full model.
+
+In the October 15 comparison, 75 instances matched earlier full catalog MILP runs on all inputs. At the shorter of the two time limits, the proposed search served more customers on 38 instances and the same number on 37. In 68 instances the MILP target was positive and both methods reached it in the common window. Six MILP runs were right-censored, and one target was zero.
+
+\subsection{Short runs on smaller instances}
+
+Table~\ref{tab:pilotSeptember} covers five customer panels for each of $(N,M,K)=(10,2,24)$ and $(30,3,30)$. We allowed 15 seconds for construction and search, then checked the returned lines. Alongside 130 runs of integer models and initialization procedures, we solved 30 root relaxations, ten each for activated slots, projected slots, and joint-slot pricing.
+
+\begin{table}[!htbp]
+\centering
+\caption{Two small designs in the September study}
+\label{tab:pilotSeptember}
+\begingroup\linespread{1.03}\small\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & Cases & Verified & Target & Closed \\
+\midrule
+Basic slot MILP & 10 & 10 & 4 & 3 \\
+Capacity Benders, lazy cuts & 10 & 10 & 4 & 3 \\
+Capacity Benders, outer loop & 10 & 10 & 1 & 1 \\
+Activated catalog & 10 & 10 & 0 & 0 \\
+Projected catalog & 10 & 10 & 1 & 0 \\
+Scenarios, lazy cuts & 10 & 10 & 9 & 9 \\
+Scenarios, outer loop & 10 & 10 & 4 & 4 \\
+Grouped slots & 10 & 10 & 3 & 3 \\
+McCormick slots & 10 & 10 & 3 & 3 \\
+Activated slots & 10 & 10 & 5 & 5 \\
+Projected slots & 10 & 10 & 7 & 6 \\
+Geometric pair search & 5 & 5 & 5 & 5 \\
+Cumulative formulation & 5 & 2 & 0 & 0 \\
+Low-dimensional cuts & 5 & 5 & 5 & 5 \\
+Greedy pair search & 5 & 5 & 3 & 3 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize\textit{Notes.} Verified counts runs with an independent evaluation of the line. Target counts runs that reached the best observed share for the instance within 15 seconds. Closed counts optima verified under the original study's criterion. Pair search applies to the five two-product instances and the last three rows to the five three-product instances.\end{minipage}
+\endgroup
+\end{table}
+
+An earlier 15-second comparison covered eight designs, including two synthetic cases. Of the 67 records, 66 included a complete independent evaluation of the line. In a follow-up on two instances, the solver alone received 15 seconds. At $T=0$, the basic slot MILP and projected slots both served nine of ten customers with two products at $K=24$. With three products at $K=30$, the two models served 19 and 29 of 30 customers, respectively.
+
+\Needspace{24\baselineskip}
+\subsection{Purchase tests, local search, and successive survey responses}
+In the October 14 study, searching a pool of product combinations that guarantee purchases improved all four starting shares from the attribute model within 60 seconds. On the later held-out sample, this search matched one of the eight best observed shares. Two pricing runs on blocks of customers left the upper bound at one after 30 seconds. For $N=50$, $M=3$, $T=7$, $K=30$, a decision diagram of width eight guaranteed 47 purchases in 30 seconds. Signed-anchor search and its exact variant each guaranteed 48 in 60 seconds. Both gaps remained open.
+
+We allowed 60 seconds for each two-product comparison. On the first four instances with $N=10$, the cumulative formulation finished in its simpler branches. At $(N,M,T,K)=(30,2,10,30)$, it reached the MIP solver. Direct pair search established the optimum of 24 purchases in 1.80 seconds. The cumulative method returned the same line after 60.00 seconds with an upper bound of 30.
+
+In the local search study, each run had 60 seconds. With 39 anchors fixed at $(30,3,6,24)$, a prefix test cut the number of candidates requiring full evaluation from 14283 to 332. Both methods ruled out a line serving 25 buyers in the restricted search. Across two runs per method, median time fell from 3.45 to 2.98 seconds. In two other local searches, projection increased median time from 7.20 to 9.54 seconds and from 15.93 to 18.11 seconds. A third search rejected all proposed projections and used the identity map.
+
+On the same $N=30$ instance, starting with zero, three, or all seven common directions yielded 26, 28, and 27 buyers, respectively. For $N=10,M=2$, all three choices yielded nine buyers. Four runs that updated directions singly or in blocks each used 12 master rounds and ended with an upper bound of one. We also stored the first questionnaire prefix at which each purchase guarantee held. Reusing these records gave identical values for 32 fixed triples across 27 prefixes, including the prefix with the anchors alone. Median time rose from 3.87 to 3.97 seconds.
+
+\FloatBarrier

@@ -1,0 +1,121 @@
+\section{Experimental design and implementations}\label{ec:design}
+
+\subsection{Survey panels and product lines}\label{ec:matching}
+
+The four attributes have $(5,8,9,9)$ levels. All combinations are feasible, so the catalog contains $J=3240$ products and each partworth vector has 31 entries. We fixed the partworth matrix for each data set $T\in\{0,\ldots,9\}$. The 30-customer sample consists of the first 30 rows of the corresponding 50-customer matrix. We asked the questions in the order given in Section~EC.2.
+
+We count the four anchors among the $K$ equations. Each anchor fixes the partworth of the first level of an attribute at $-0.1$. The other $K-4$ equations record utility differences between pairs of products. The first $K$ rows are linearly independent at every prefix, so $\nu=31-K$ directions remain unidentified. With the anchors alone, every customer could assign $-0.1$ to every level and reject the entire catalog. We set aside these 80 controls across the four line sizes. This leaves $2\cdot10\cdot27=540$ distinct $(N,T,K)$ panels and 270 instances for each $(N,M)$ combination.
+
+For each of the 8640 method records, we matched the order of the attribute levels, line size, comparison type, purchase rule, questions, and responses. Holding the panel fixed while varying $M$ gave all four methods the same 2160 instances, 540 per line size.
+
+\subsection{Guaranteed purchases and bounds on SOC}\label{ec:intervals}
+
+The survey equations define a separate preference set for each customer. The outside option has utility zero, and a tie counts as a purchase. For a guaranteed sale, every feasible preference vector must give nonnegative utility to at least one product in the line. The product may vary with the vector. Write $\underline F$ and $\overline F$ for the lower and upper bounds on optimal SOC.
+
+Each interval comes from a single run of one method. Its lower endpoint is the verified share of the selected line. Its upper endpoint starts at one and falls as the method tightens its bound on the full problem. We checked the intervals across methods on each instance. The largest lower bound exceeded the smallest upper bound by at most $1.3\times10^{-14}$.
+
+The relative gap bounds the fraction of the optimal share that the firm could gain by improving the line. The optimum $F^\star$ lies in $[\underline F,\overline F]$. For $F^\star>0$, the loss $(F^\star-\underline F)/F^\star$ is at most $(\overline F-\underline F)/\overline F$ because $\underline F\ge0$ and $F^\star\le \overline F$. We compute the gap as
+{\begin{equation}\label{eq:gaps}
+ g=\begin{cases}
+ 0,&\underline F=\overline F=0,\\
+ \max\{0,\overline F-\underline F\}/\overline F,&\overline F>0.
+ \end{cases}
+\end{equation}}
+A line with $\underline F=0<\overline F$ has a relative gap of 100\%. This happened on 33 instances for MILP and 563 for AJR2026. Taking the maximum with zero corrects for roundoff when the reported bounds cross. We count the gap as closed if $\overline F-\underline F\le2\times10^{-7}$ on the share scale. We keep the full precision of the upper bound, so a closed instance can have a small positive relative gap.
+
+\subsection{Run selection and computation time}\label{ec:settings}
+
+We allowed 3600 seconds per run, including initialization and verification. For each method and instance, we selected the run with the smallest relative gap. We broke ties by elapsed time and then by run identifier. We took the product line, bounds, and time from that run. The longest selected run lasted 3595.998 seconds. Elapsed time excludes queueing and earlier attempts. Across the 1080 two- and three-product AJR2026 instances, the scheduler recorded an average of 7.39 seconds more than the internal timer.
+
+Our method used one thread for $M=2$, one or six for $M=3$, and two for $M=4,5$. We solved the direct MILP with Python and Gurobi on one thread for $M=2,3$. For $M=4,5$, we used AMPL and Gurobi with one or four threads on a shared server. BM2019 and AJR2026 both used Python and Gurobi with a 300-second initialization limit. BM2019 ran on one thread throughout. AJR2026 used one, two, or ten threads for $M=2,3$ and one for $M=4,5$. For $M=4,5$, we ran up to ten instances at a time for our method and twenty for each of BM2019 and AJR2026. The tables report elapsed times from the respective launchers.
+
+Of the 540 pair searches, 531 exhausted the candidate pairs and nine found a line that served every customer. For $M=4,5$, initialization had a limit of 300 seconds in 64 selected runs and 600 seconds in 1016. The scenario master could use the time remaining when the slot model returned.
+
+We verified each line's guaranteed SOC against the survey responses (Section~\ref{ec:support}).
+
+\subsection{How the benchmarks model a purchase}\label{ec:baselines}
+
+All methods choose $M$ distinct products from the same catalog. Let $\bs z$ be the binary selection vector, $\mathcal I=\{j:z_j=1\}$, and $\Un=\{\bs u:\eqQ\bs u=\eqr\}$ in the experiments. With unit rewards for products and zero for the outside option, a purchase at $\bs u$ contributes
+\[
+ p(\bs z,\bs u)=\min\left\{1,\sum_{j\in\mathcal J^+(\bs u)}z_j\right\},
+ \qquad \mathcal J^+(\bs u)=\{j:\bs u^\top\bs s_j\ge 0\}.
+\]
+Thus $f_n(\mathcal I)=\min_{\bs u\in\Un}p(\bs z,\bs u)$. To rule out a guaranteed purchase, a single feasible utility vector must place every selected product strictly below the outside option.
+
+The direct MILP includes the full catalog and maximizes $N^{-1}\sum_n y_n$ over binary purchase claims $y_n$. For each customer it includes nonnegative product weights $\bs\alpha_n$ and unrestricted equality multipliers $\bs\beta_n$. With rows $\bs s_j^\top$ in $\bs S$, the constraints are
+\[
+ \begin{aligned}
+  \bs 0\le\bs\alpha_n\le\bs z,\qquad
+  \Ind^\top\bs\alpha_n&=1,\\
+  \left\|(\eqQ)^\top\bs\beta_n-\bs S^\top\bs\alpha_n\right\|_\infty
+      &\le 1-y_n,\qquad
+  (\eqr)^\top\bs\beta_n\ge y_n-1 .
+ \end{aligned}
+\]
+At $y_n=1$, these constraints give the dual conditions for a guaranteed purchase. At $y_n=0$, set the multipliers to zero and give any selected product unit weight. Binary product features make this assignment feasible for every line. Partworths remain unrestricted.
+
+BM2019 adapts the customer decomposition of \citet[pp.~659--660, 663, 668]{Bertsimas2019Exact}. At a fixed ranking, allocating choice mass in preference order, up to each product's availability, yields the capped sum in $p$ even for fractional availabilities. Products tied with the outside option precede it. To accommodate continuous preference uncertainty, we maximize $N^{-1}\sum_n y_n$ with one $y_n\in[0,1]$ shared across all utilities of customer $n$ and impose $y_n\le p(\bs z,\bs u)$ for every $\bs u\in\Un$.
+
+The search starts from several lines and tries to improve each by replacing one product at a time. The root relaxation uses the utility vectors collected up to that point. It may omit inequalities violated at fractional solutions. During integer search, customer linear programs identify overstated purchases and supply coverage constraints over the full catalog. With all such constraints, the model coincides with the basic scenario formulation.
+
+AJR2026 adapts the restricted master and worst-model search of \citet[pp.~11--13]{AJR2022}, the research report associated with \citet{AJR2026}. In place of a finite list of estimated choice models, a market profile $h$ specifies one feasible utility $\bs u_n^h$ per customer. For a finite collection $\mathcal H$ of profiles, the master maximizes $\eta$ subject to
+\[
+ \eta\le \frac{1}{N}\sum_{n=1}^N q_{nh}\quad(h\in\mathcal H),\qquad
+ 0\le q_{nh}\le p(\bs z,\bs u_n^h)\quad(n=1,\ldots,N,\ h\in\mathcal H).
+\]
+Each profile has its own purchase variables. Starting from one feasible profile, the algorithm tests the proposed line for each customer. For each customer who can decline, it finds a utility vector under which every product gives strictly negative utility. For a guaranteed buyer, any feasible vector suffices. These vectors form a new profile. If its share falls below the value in the master, the algorithm adds the profile and solves the master again.
+
+The preference sets form a Cartesian product, so the minimizing choices can occur together. Hence
+\[
+ \min_{(\bs u_1,\ldots,\bs u_N)\in\prod_n\Un}
+     \frac{1}{N}\sum_{n=1}^N p(\bs z,\bs u_n)
+   =\frac{1}{N}\sum_{n=1}^N f_n(\mathcal I).
+\]
+Both adaptations maximize the same guaranteed share as the direct MILP. The difference between their restricted masters comes from how they combine profiles. For a fixed line and a common finite set of profiles, write $p_{nh}=p(\bs z,\bs u_n^h)$. The customer constraints can use a different minimizing profile for each customer, giving
+\[
+  \frac{1}{N}\sum_n\min_{h\in\mathcal H}p_{nh}
+  \ \le\ \min_{h\in\mathcal H}\frac{1}{N}\sum_n p_{nh}.
+\]
+This ordering compares the two masters on the same profiles at a fixed line. In the experiments, each algorithm generated its own profiles and customer vectors. Each restricted master supplied an upper bound on the optimum. We evaluated the lower bound by checking the selected line. Section~\ref{sec:pilots} compares the searches on a common sample.
+
+\subsection{Choosing products by position}\label{ec:activatedslots}
+
+The slot model represents the full catalog implicitly. It assigns a product to each of the $M$ positions in the line. At position $m$, binary variables $x_{m\ell}$ select one level per attribute, so $\sum_{\ell\in\mathcal L_a}x_{m\ell}=1$ for each $a$. Reading the chosen level indices as digits with radices $|\mathcal L_a|$ gives each product a unique integer code. We require these codes to increase strictly with $m$. Every line of $M$ distinct products then has exactly one ordering.
+
+We maximize $N^{-1}\sum_n y_n$ over binary purchase claims $y_n$. Let $w_{nm}\in[0,1]$ be the weight that customer $n$ assigns to position $m$. With unrestricted equality multipliers $\bs\beta_n$ and level weights $\bs\gamma_{nm}=(\gamma_{nm\ell})_{\ell=1}^L$, the customer constraints are
+\[
+ \begin{aligned}
+ \sum_{m=1}^M w_{nm}&=y_n, &
+ 0\le\gamma_{nm\ell}&\le x_{m\ell} &&(m,\ell),\\
+ \sum_{\ell\in\mathcal L_a}\gamma_{nm\ell}&=w_{nm} && &&(m,a),\\
+ (\eqQ)^\top\bs\beta_n&=\sum_{m=1}^M \bs\gamma_{nm},&
+ (\eqr)^\top\bs\beta_n&\ge 0 .
+ \end{aligned}
+\]
+For each attribute, the chosen level carries the entire weight of the position. Thus $\gamma_{nm\ell}=w_{nm}x_{m\ell}$ at binary choices. A purchase activates one unit of weight across the positions. When the customer contributes zero, all weights and multipliers can be zero. At integer lines this gives the same purchase test as the direct catalog model.
+
+The slot model and the scenario master share the time budget. With a 300-second initialization limit, the implementation passes the verified line and any valid upper bound to the scenario master if $\overline F-\underline F>2\times10^{-7}$ and more than ten seconds remain. For runs with a 600-second limit, the stage records indicate which instances entered the scenario master.
+
+\subsection{How the gap closed}\label{ec:proofkinds}
+
+Table~\ref{tab:evidence} groups closed instances by the bound that settled the comparison. A line with $\underline F=1$ attains the largest possible share. For two products, a complete search of the relevant pairs also establishes optimality. A numerical bound on the full problem closes the remaining gaps within tolerance. We verify the share of every selected line by exact evaluation.
+
+\begin{table}[!htbp]
+\centering
+\caption{Instances by method and basis for gap closure}\label{tab:evidence}
+\begingroup\linespread{1}\selectfont\small
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & $\underline F=1$ & Pair search & Other closed & {Open} \\
+\midrule
+Proposed & 358 & 531 & 1098 & 173 \\
+MILP & 201 & 0 & 571 & {1388} \\
+BM2019 & 240 & 0 & 962 & {958} \\
+AJR2026 & 238 & 0 & 610 & 1312 \\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tabnote{The first three columns count closed instances. The first column includes every line that serves all customers. Each row sums to 2160.}
+\end{table}
+
+Our method closed the gap on 1987 instances. Full coverage or an exhaustive pair search established optimality on 889 of them. Numerical bounds accounted for the remaining 1098.

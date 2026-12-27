@@ -1,0 +1,24 @@
+\section{Verification of purchase guarantees}\label{ec:verification}
+
+\subsection{Computing the guaranteed SOC}\label{ec:support}
+
+Let $\bs Q_{31}$ denote the invertible questionnaire matrix, including the four anchors. For each product $j$, we solve $\bs Q_{31}^{\top}\bs d_j=\bs s_j$. After the first $K$ equations, we know the first $K$ coordinates of $\bs Q_{31}\bs u$. The remaining $31-K$ coordinates are free. The last $31-K$ entries of $\bs d_j$ therefore give the projection $\bs b_j$.
+
+A customer counts as a guaranteed buyer if some positive circuit in the selected line yields nonnegative weighted utility in~(13). We applied this test in rational arithmetic to all 86400 customer--line pairs for each method. The count agreed with $N\underline F$ from the selected attempt on each of the 2160 instances (Section~\ref{ec:settings}).
+
+\subsection{How three products secure a purchase}\label{ec:illustration}
+
+In the 30-customer instance with $T=8$ and $K=29$, we number customers from one and products from zero. Product IDs follow the lexicographic order of the attribute levels, with the last attribute varying fastest. For $M=2,3,4,5$, respectively, the selected lines are
+\[
+ \{58,1218\},\quad \{58,415,1218\},\quad \{0,58,415,1218\},\quad
+ \{1,9,117,405,1785\}.
+\]
+These lines guarantee purchases by 27, 29, 29, and 30 customers. The pair search gives the exact optimum. The gaps for the next two lines close within the numerical tolerance. The five-product line attains the largest possible share. Label its products $1,9,117,405,1785$ as $A,B,C,D,E$, respectively. Their projections onto the two free coordinates are
+\[
+ [\bs b_A\ \bs b_B\ \bs b_C\ \bs b_D\ \bs b_E]
+   =\frac{1}{24}
+    \begin{bmatrix}-3&-6&-33&9&42\\-7&18&-21&-11&34\end{bmatrix}.
+\]
+No column vanishes, and no two point in opposite directions. A purchase guarantee thus requires at least three products. In Figure~2(b), the three- and four-product lines chosen from the full catalog each cover every customer except customer~16. For that customer, the only positive circuit with nonnegative weighted utility consists of $B,C,D$. The weights $(23,4,30)/57$ cancel both coordinates and yield a utility of about 0.006575. Equal weights on $A,B,D$ also cancel both coordinates, but the utility falls to about $-5.411$.
+
+Each of the 30 customers has a qualifying triple in the five-product line. The best single triple covers 20 customers. Dropping one product gives five possible lines, with 19, 21, 22, 25, and 25 buyers in ascending order. Choosing four products from the full catalog raises the count to 29.

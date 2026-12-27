@@ -1,0 +1,107 @@
+\section{Joint inequalities and the size of the scenario set}\label{sec:joint}
+
+\subsection{A customer for each product subset}
+
+Consider $H\ge M$ main products and fix $q\in\{1,\ldots,H\}$. The four attributes have $(H+1,1,1,1)$ levels. The first attribute has a baseline level and one level per main product. Fix each of the four baseline partworths at $-1/10$. For every main level, compare its profile with the all-baseline profile. The resulting $H+4$ independent equations identify all partworths, so $\nu=0$.
+
+Assign one customer to each $q$-subset $\mathcal G$ of the main products. For this customer, set the first-attribute partworth of a nonbaseline level to $13/10$ for members of $\mathcal G$ and $-7/10$ for the other levels. The main products then have utility $1$ on $\mathcal G$ and $-1$ elsewhere. The all-baseline product has utility $-2/5$. Use the resulting utility differences as the responses. The full catalog consists of the $H$ main products and the baseline product. A customer buys exactly when the line intersects the associated $q$-subset.
+
+Selecting $M$ main products is optimal. The fraction of served customers is
+\begin{equation}\label{eq:coverfamilyappendix}
+ 1-\frac{\binom{H-M}{q}}{\binom Hq},
+\end{equation}
+where a binomial coefficient is zero if its lower argument exceeds its upper argument. Summing the scenario inequalities counts each main product in $\binom{H-1}{q-1}$ purchasing sets. The mean purchase indicator is at most $qM/H$ and is also bounded by one. The complete scenario LP therefore has value at most $\min\{1,qM/H\}$.
+
+To attain this value in every customer hull, give each main product marginal $z_j=M/H$ and the baseline product marginal zero. Fix one customer and let $R$ count the acceptable products in the line. We need $\mathbb E[R]=qM/H$. The feasible integer range is
+\[
+ \max\{0,M-(H-q)\}\le R\le\min\{M,q\}.
+\]
+For a mean below one, mix $R=0$ and $R=1$ in the proportions that give the desired mean. Both values lie in the feasible range. For a mean of one or more, mix the floor and ceiling of the mean, using a single value when they coincide. Conditional on $R$, draw an $R$-subset of acceptable products and an $(M-R)$-subset of the other main products, each uniformly. Every main product has marginal $M/H$ and the customer buys with probability $\min\{1,qM/H\}$. This attains the upper bound in the customer hull relaxation.
+
+Take $H=2M$ and $q=2$. The two relaxations have value one. Formula \eqref{eq:coverfamilyappendix} becomes
+\[
+ 1-\frac{\binom M2}{\binom{2M}2}
+ =\frac{3M-1}{4M-2},
+\]
+
+which gives the objective in Theorem~EC.6. At $M=3$ a line covers 12 of the 15 pairs.
+
+\subsection{A fractional point that satisfies the clique inequalities}
+
+We can combine scenarios for several customers into a single inequality. Choose a product set $\mathcal T$ of size $t^{\mathrm{clq}}$. For each pair $e\subseteq\mathcal T$, choose a customer $n(e)$ and a feasible scenario for that customer from the master. Write $\mathcal B_e$ for its full purchasing set and suppose $\mathcal B_e\cap\mathcal T\subseteq e$. Define
+\[
+ \delta_j^{\mathrm{out}}=
+   |\{e:j\in\mathcal B_e\setminus\mathcal T\}|\qquad(j\notin\mathcal T).
+\]
+
+For each integer $h=0,\ldots,t^{\mathrm{clq}}-1$, Theorem~EC.6 gives
+
+\begin{equation}\label{eq:jointcliquenew}
+ \sum_{e\subseteq\mathcal T:\,|e|=2}y_{n(e)}
+ \le (t^{\mathrm{clq}}-h-1)z(\mathcal T)
+      +\frac{h(h+1)}2
+      +\sum_{j\notin\mathcal T}\delta_j^{\mathrm{out}}z_j.
+\end{equation}
+A customer assigned to several pairs appears once for each pair on the left.
+
+In the permutation family of Theorem~EC.4(ii), the $G$ positive main products have utilities $\pi(i)+\xi$ and the $G$ negative main products have utilities $-\sigma(j)-\xi$, where $\pi,\sigma$ permute $[G]$. At least $G$ of these $2G$ products are acceptable in every scenario. Between consecutive thresholds exactly $G$ are acceptable. Ties can increase this count at a threshold. Count the positive products with rank at least $-\xi$ and the negative products with rank at most $-\xi$.
+
+At the common fractional point, each main product has marginal $M/(2G)$, all other marginals are zero, and all purchase indicators equal one. The clique construction allows at most two acceptable products inside the chosen set for each edge. At least $G-2$ acceptable main products therefore lie outside it. For that edge, their contribution is at least
+\[
+ \frac{M(G-2)}{2G}.
+\]
+When $M=3$ and $G\ge6$, this quantity is at least one. Summing over edges covers the entire left-hand side. The other terms on the right are nonnegative since $h\le t^{\mathrm{clq}}-1$. Thus the fractional point satisfies every clique inequality of this form for every choice of the set and every assignment of customers, including repeated assignments.
+
+A similar calculation applies to bounds with zero product prices on a small block of scenarios. Draw $M$ products uniformly from the $2G$ main products. Each retained scenario has at least $G$ acceptable main products, so the probability of missing it is at most
+\[
+ p_{G,M}=\frac{\binom GM}{\binom{2G}M}.
+\]
+If the block contains $q^{\mathrm{wit}}$ scenarios and $q^{\mathrm{wit}}p_{G,M}<1$, the union bound gives a positive probability of covering every scenario. Some $M$-product line therefore covers the entire block. The tightest constant bound for the block equals the sum of its customer weights and admits the all-one purchase vector. For $M=3$,
+$p_{G,3}=(G-2)/(8G-4)<1/8$.
+The all-one vector therefore satisfies the constant bound for any block of at most eight scenarios. When $G=6$, $p_{G,3}=1/11$, so the same conclusion holds for blocks of up to ten scenarios with zero product prices.
+
+\subsection{Joint inequalities with product prices}
+
+Select a small block of customers and retain finitely many feasible scenarios for each. Define $h_n^{\mathrm{wit}}(\mathcal I)$ to be one if $\mathcal I$ covers every retained scenario for customer $n$ and zero otherwise. This indicator bounds $f_n(\mathcal I)$ from above. Set $\omega_n^{\mathrm{blk}}=0$ outside the block. For nonnegative customer weights $\omega_n^{\mathrm{blk}}$ and real product prices $c_j^{\mathrm{blk}}$, define
+\begin{equation}\label{eq:blockpricenew}
+ \Psi^{\mathrm{blk}}=
+ \max_{|\mathcal I|=M}
+ \left\{\sum_n\omega_n^{\mathrm{blk}}h_n^{\mathrm{wit}}(\mathcal I)
+       -\sum_{j\in\mathcal I}c_j^{\mathrm{blk}}\right\}.
+\end{equation}
+The resulting inequality is $\sum_n\omega_n^{\mathrm{blk}}y_n\le\Psi^{\mathrm{blk}}+\sum_jc_j^{\mathrm{blk}}z_j$. The prices account for the common product marginals. With $q^{\mathrm{wit}}$ retained scenarios, a dynamic program computes the bound in $O(JM2^{q^{\mathrm{wit}}})$ operations.
+
+The exponential dependence on the number of scenarios favors small blocks. The inequality requires an upper bound on \eqref{eq:blockpricenew}. An incumbent from a partial search provides a lower bound on this maximization problem.
+
+Index the retained scenarios by $[q^{\mathrm{wit}}]$. Give each product a bit mask with one bit set for each scenario in which the customer accepts the product. For a selected line, take the union of the product masks. A customer earns the weight once, when this union contains every bit assigned to that customer. For an empty list of scenarios the indicator $h_n^{\mathrm{wit}}(\mathcal I)$ is identically one, so we can omit that customer. A guaranteed purchase covers all retained scenarios. Hence
+$f_n(\mathcal I)\le h_n^{\mathrm{wit}}(\mathcal I)$.
+For nonnegative $\omega_n^{\mathrm{blk}}$ and arbitrary real prices $c_j^{\mathrm{blk}}$, the definition of \eqref{eq:blockpricenew} gives, for every integer line,
+\[
+ \sum_n\omega_n^{\mathrm{blk}}y_n
+ \le\sum_n\omega_n^{\mathrm{blk}}h_n^{\mathrm{wit}}(\mathcal I)
+ \le\Psi^{\mathrm{blk}}+\sum_{j\in\mathcal I}c_j^{\mathrm{blk}}.
+\]
+Taking the convex hull gives the inequality with prices. The row remains valid when a larger upper bound replaces $\Psi^{\mathrm{blk}}$.
+
+To compute the bound, let $D_\ell(m,S)$ be the minimum total price of $m$ distinct products among the first $\ell$ whose masks have union $S$. Set $D_0(0,\varnothing)=0$ and all other entries to $+\infty$. When processing product $\ell$ with mask $S_\ell$, either keep the previous state or take the transition
+\[
+ D_\ell(m+1,S\cup S_\ell)
+ \leftarrow\min\{D_\ell(m+1,S\cup S_\ell),
+                 D_{\ell-1}(m,S)+c_\ell^{\mathrm{blk}}\}.
+\]
+Both choices read from layer $\ell-1$, so each product enters at most once. At the last layer, compute
+\[
+ \Psi^{\mathrm{blk}}=
+ \max_{S:D_J(M,S)<+\infty}
+ \left\{\sum_n\omega_n^{\mathrm{blk}}
+       \Ind\{S\text{ contains all retained bits of }n\}-D_J(M,S)\right\}.
+\]
+With two layers, the recursion uses $O(JM2^{q^{\mathrm{wit}}})$ operations and $O(M2^{q^{\mathrm{wit}}})$ memory. Even with negative prices, the recursion needs just the $M$ cheapest products for any one mask. A line uses at most $M$ products, and replacing an expensive member by a cheaper unused product with the same mask preserves coverage. The master continues to use the full catalog.
+
+Taken together, the priced inequalities describe the joint hull for the retained scenarios. This is the convex hull of $(\Ind_{\mathcal I},\bs y)$ with $|\mathcal I|=M$ and $0\le y_n\le h_n^{\mathrm{wit}}(\mathcal I)$. It is compact and downward closed in its nonnegative purchase coordinates. Consider a linear functional separating a point with $\bs y\ge\bs0$. Setting negative purchase coefficients to zero preserves the support value because a maximizer can set the corresponding coordinates to zero. At the point being separated, this change weakly increases the value of the functional. Nonnegative customer weights and unrestricted product prices therefore suffice. The support value is $\Psi^{\mathrm{blk}}$.
+
+To see how prices tighten the bound, consider six products, $M=3$, and three customers with purchasing sets $\{1,2\}$, $\{1,3\}$, and $\{2,3\}$. Give each customer unit weight. One line can cover all three, so the constant bound is three. Assign unit prices to products $1,2,3$ and zero prices to the others. Selecting zero, one, two, or three priced products gives maximum net rewards of $0,1,1,0$, respectively. Thus $\Psi^{\mathrm{blk}}=1$, and the priced inequality becomes
+\[
+ y_1+y_2+y_3\le1+z_1+z_2+z_3.
+\]
+With all six marginals equal to $1/2$ and all three purchase indicators equal to one, the right-hand side is $5/2$. The inequality cuts off this point. The fully identified construction above realizes these three purchasing pairs by giving every other product negative utility for the corresponding customer. A line chosen by the dynamic program can still miss a scenario outside the block. We therefore check it against the full preference sets before raising the global lower bound.

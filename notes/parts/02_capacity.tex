@@ -1,0 +1,159 @@
+\section{Completing a product line and rounding marginal selections}\label{sec:hulls}
+
+For each customer, take the convex hull of the purchase hypograph over lines of size $M$,
+\begin{equation}\label{eq:customerhull}
+ \mathcal H_n^M=
+ \conv\{(\Ind_{\mathcal I},y):
+          \mathcal I\subseteq[J],\ |\mathcal I|=M,\
+          0\le y\le f_n(\mathcal I)\}.
+\end{equation}
+Here $\Ind_{\mathcal I}$ is the binary incidence vector of $\mathcal I$. Let
+\begin{equation}\label{eq:CH}
+ \CH=\max\left\{\frac1N\sum_n y_n:
+                 (\bs z,y_n)\in\mathcal H_n^M\quad(n\in[N])\right\},
+ \qquad \IP=\max_{|\mathcal I|=M}F(\mathcal I).
+\end{equation}
+Each customer can use a different distribution over product lines as long as the product marginals $\bs z$ agree. These marginals leave the joint probabilities of selecting products together undetermined. The resulting freedom gives rise to the coupling gap.
+
+Every integer point in~\eqref{eq:customerhull} satisfies each scenario inequality, so its convex hull does as well. Thus the relaxation in~\eqref{eq:CH} is at least as strong as the full scenario LP. \citet{BiggsPerakis2025} distinguished local and joint convexification in prescriptive models.
+
+Let $\mathfrak C_n$ contain all inclusion-minimal sets of at most $M$ products that guarantee a purchase by customer $n$. Write $r_n^{\mathrm{cert}}$ for an upper bound on their sizes. Under \eqref{eq:eqmodel}, we can take $r_n^{\mathrm{cert}}\le\min(\nu+1,M)$. If the family is empty, no feasible line guarantees a purchase by this customer. Otherwise, assign weights $\pi_{n\mathcal D}^{\mathrm{cert}}\ge0$ to sets $\mathcal D\in\mathfrak C_n\cup\{\varnothing\}$, with
+\begin{equation}\label{eq:coreweightsnew}
+ \sum_{\mathcal D}\pi_{n\mathcal D}^{\mathrm{cert}}=1,\qquad
+ y_n=\sum_{\mathcal D\ne\varnothing}\pi_{n\mathcal D}^{\mathrm{cert}},\qquad
+ \tau_{nj}^{\mathrm{cert}}=
+       \sum_{\mathcal D\ni j}\pi_{n\mathcal D}^{\mathrm{cert}}.
+\end{equation}
+Each weight is the probability of drawing a support in the mixture. The empty support assigns the customer a contribution of zero. Since \eqref{eq:customerhull} is a hypograph, this choice remains feasible even if the completed line guarantees a purchase.
+
+For $\mathcal A\subseteq[J]$, abbreviate $z(\mathcal A)=\sum_{j\in\mathcal A}z_j$.
+
+Theorem~EC.3 in the e-companion characterizes the feasible product marginals for this mixture.
+
+The hull $\mathcal H_n^M$ is the projection of \eqref{eq:coreweightsnew},
+$0\le z_j\le1$, $\sum_jz_j=M$, $\tau_{nj}^{\mathrm{cert}}\le z_j$, and
+\begin{equation}\label{eq:corehallnew}
+ z(\mathcal A)\le
+ \sum_{\mathcal D}\pi_{n\mathcal D}^{\mathrm{cert}}
+       \min\{|\mathcal A|,M-|\mathcal D\setminus\mathcal A|\}
+       \qquad(\mathcal A\subseteq[J]).
+\end{equation}
+Additional inequalities can arise only for $M-r_n^{\mathrm{cert}}+1\le|\mathcal A|\le M-1$.
+
+If $M=3$ and $\mathfrak C_n=\{\{i,j\}\}$, the largest feasible purchase coordinate at a fixed $\bs z$ is
+\begin{equation}\label{eq:uniquepairnew}
+ \max\{y_n:(\bs z,y_n)\in\mathcal H_n^3\}
+ =\min\{z_i,z_j,2-z_{(1)}^{\mathrm{out}}-z_{(2)}^{\mathrm{out}}\}.
+\end{equation}
+Here $z_{(1)}^{\mathrm{out}}$ and $z_{(2)}^{\mathrm{out}}$ are the two largest marginals outside $\{i,j\}$. Omit the last term when fewer than two outside products exist.
+
+\subsection{Capacity inequalities for three products}
+
+Fix customer $n$ and write $\pi_{\mathcal D}$ for $\pi_{n\mathcal D}^{\mathrm{cert}}$. Define
+
+\[
+ P_k^{\mathrm{cert}}=\sum_{|\mathcal D|=k}\pi_{\mathcal D},\qquad
+ d_j^{k,\mathrm{cert}}=\sum_{|\mathcal D|=k,\,j\in\mathcal D}\pi_{\mathcal D},
+ \qquad \pi_{jk}^{\mathrm{cert}}=\pi_{\{j,k\}},
+\]
+where an absent pair has weight zero. The complete additional singleton and pair rows are
+\begin{align}
+ z_j+P_3^{\mathrm{cert}}-d_j^{3,\mathrm{cert}}&\le1,\label{eq:completionM3single}\\
+ z_j+z_k+P_2^{\mathrm{cert}}-d_j^{2,\mathrm{cert}}-d_k^{2,\mathrm{cert}}
+ +\pi_{jk}^{\mathrm{cert}}+2P_3^{\mathrm{cert}}
+ -d_j^{3,\mathrm{cert}}-d_k^{3,\mathrm{cert}}&\le2\quad(j\ne k).
+ \label{eq:completionM3pair}
+\end{align}
+Expanding \eqref{eq:corehallnew} for sets of sizes one and two gives these rows. A two-product support leaves one position for products in a given pair when it is disjoint from that pair. Otherwise both products of the pair can fit. A three-product support fills the line, so its contribution equals its overlap with the pair.
+
+Given the supports with positive weight, we check the singleton rows in one pass. Put
+$\widetilde z_j=z_j-d_j^{2,\mathrm{cert}}-d_j^{3,\mathrm{cert}}$.
+The largest pair left side is $P_2^{\mathrm{cert}}+2P_3^{\mathrm{cert}}$ plus
+\[
+ \max_{j\ne k}\{\widetilde z_j+\widetilde z_k+\pi_{jk}^{\mathrm{cert}}\}.
+\]
+Find the two largest $\widetilde z_j$ and inspect each pair with positive $\pi_{jk}^{\mathrm{cert}}$. The largest adjusted sum over these pairs and the sum of the two largest entries give two candidates. Their maximum is exact because every pair weight is nonnegative. Given the supports, the scan takes time linear in $J$ and the number of product incidences in those supports. Generating missing supports is a separate problem. A restricted family yields an inner approximation of the hull, so maximization over it can underestimate the full optimum.
+
+\subsection{A unique minimal set}
+
+Suppose $\mathcal C$ is the unique minimal set that guarantees a purchase and has size $r^{\mathrm{cert}}$. It receives weight $y_n$ and the empty support receives $1-y_n$. Whenever we draw the set, all its products must appear in the line, so $y_n\le z_j$ for every $j\in\mathcal C$. For $|\mathcal A|<M$, \eqref{eq:corehallnew} reduces to
+\[
+ z(\mathcal A)\le|\mathcal A|
+ -y_n\max\{0,|\mathcal A\setminus\mathcal C|-M+r^{\mathrm{cert}}\}.
+\]
+When the maximum is positive, removing the members of $\mathcal C$ from $\mathcal A$ preserves the coefficient of $y_n$ and weakly reduces the slack $|\mathcal A|-z(\mathcal A)$. We can therefore restrict attention to outside products. At each cardinality, choosing the largest outside marginals gives the tightest inequality. Sorting these marginals in decreasing order yields the envelope
+\begin{equation}\label{eq:uniquecoreappendix}
+ \min\left\{1,\min_{j\in\mathcal C}z_j,
+ \min_{\substack{M-r^{\mathrm{cert}}+1\le h\le M-1\\h\le J-r^{\mathrm{cert}}}}
+ \frac{h-\sum_{l=1}^h z_{(l)}^{\mathrm{out}}}{h-M+r^{\mathrm{cert}}}\right\}.
+\end{equation}
+An empty inner range imposes no restriction. Theorem~EC.3 establishes sufficiency. For $M=3$ and $r^{\mathrm{cert}}=2$, the only remaining index is $h=2$. Each marginal in the required pair is at most one, making the explicit upper bound of one redundant. We obtain \eqref{eq:uniquepairnew}.
+
+For the unique pair, we can write the closed form as the linear inequalities
+\begin{equation}\label{eq:uniquepaircutsnew}
+ y_n\le z_i,\quad y_n\le z_j,\quad
+ y_n+z_{j'}+z_{k'}\le2
+ \quad(j'\ne k',\ j',k'\notin\{i,j\}).
+\end{equation}
+We separate the last family by finding the two largest outside marginals. Applying this formula requires uniqueness over the full catalog. A preliminary search can find a single pair even when other minimal sets exist.
+
+With a unique minimal set, the capacity inequalities specialize the extended rank and cardinality-constrained monomial inequalities of \citet{Fischer2018} and \citet{ChenDashGunluk2021}. For a general mixture, we use the network representation of disjunctive hulls in \citet{KisHorvath2022}. The next example gives marginals that satisfy every scenario inequality yet leave too few positions for the required pair.
+
+\subsection{A fractional selection with six products}
+
+Use four attributes with level counts $(3,2,1,1)$. Denote their levels by $(A_0,P,D)$, $(B_0,H)$, $C_0$, and $D_0$. Anchor all four baseline partworths at $-1/10$. Give $P,D$ reference partworth $13/10$, and give $H$ reference partworth $-101/10$. Include the two comparisons
+\[
+ (P,H,C_0,D_0)-(A_0,B_0,C_0,D_0),\qquad
+ (D,B_0,C_0,D_0)-(A_0,H,C_0,D_0),
+\]
+with responses equal to the utility differences at the reference partworths. The six independent questionnaire rows leave one free direction in seven dimensions. Its entries on $P,D,H$ are $1,-1,-1$ and its other entries are zero. Thus $\nu=1$. Dropping the two single-level attributes from the names, we can list all six products as follows.
+\[
+\begin{array}{c|rrrrrr}
+ j&A_0B_0&A_0H&PB_0&PH&DB_0&DH\\\hline
+ v^0_{nj}&-2/5&-52/5&1&-9&1&-9\\
+ b_j&0&-1&1&0&-1&-2.
+\end{array}
+\]
+Every product can be rejected on its own. The only product with a positive slope is $PB_0$, whose normalized intercept is one. Among products with negative slopes, only $DB_0$ has a normalized intercept of at least minus one. Hence $\{PB_0,DB_0\}$ is the unique minimal set that guarantees a purchase.
+
+Set $M=3$. Assign unit marginals to $A_0B_0$ and $PH$, marginal $1/2$ to each of $PB_0$ and $DB_0$, and zero to the remaining products. The two products with unit marginals always have negative utility. At every value of the free coordinate, the customer accepts at least one member of the pair. The scenario relaxation therefore permits $y_n=1/2$. The minimum weight of the acceptable products is exactly $1/2$ outside the interval where both members are acceptable. Now consider a distribution over lines with the given marginals. Every line must include both products with unit marginals, leaving just one position for the two required products. Thus the hull imposes $y_n=0$, or equivalently
+$y_n+z_{A_0B_0}+z_{PH}\le2$.
+The hull strictly tightens the relaxation at these marginals. For a single customer, both models attain one by selecting an integer line that contains the pair.
+
+\subsection{Products outside all qualifying pairs}
+
+Let $\nu\le1$ and $M\ge2$, and suppose no product guarantees a purchase by customer $n$ on its own. Write $\mathcal Z_n^{\mathrm{irr}}$ for the products that belong to no qualifying pair. Using the largest normalized intercept on each side of the origin, the root test identifies this set in $O(J)$ time. A line that guarantees a sale must include at least two products outside $\mathcal Z_n^{\mathrm{irr}}$. The product master therefore admits
+\begin{equation}\label{eq:directcompletionnew}
+\begin{split}
+ 2y_n+z(\mathcal Z_n^{\mathrm{irr}})&\le M,\\
+ y_n+z(\mathcal A)&\le M-1
+ \quad(\mathcal A\subseteq\mathcal Z_n^{\mathrm{irr}},\ |\mathcal A|=M-1).
+\end{split}
+\end{equation}
+For $M=3$, the two largest marginals in $\mathcal Z_n^{\mathrm{irr}}$ separate the second family in linear time. The resulting inequality cuts off the fractional point in the six-product example. If the catalog contains no qualifying pair, we can fix $y_n=0$.
+
+Membership in $\mathcal Z_n^{\mathrm{irr}}$ depends on the customer. Its products remain available to other customers. Two extreme thresholds suffice to check all potential partners for customer $n$.
+
+To see this, recall that $\nu\le1$ and no product suffices on its own. If $\nu=0$, all utilities are fixed and $y_n=0$. Otherwise, for each nonzero $b_j$, put $q_{nj}=v^0_{nj}/|b_j|$. Solving the balance equation for two products shows that a pair guarantees a purchase exactly when the slopes have opposite signs and the normalized intercepts sum to a nonnegative number. A product with a positive slope belongs to such a pair if and only if
+\[
+ q_{nj}+\max_{k:b_k<0}q_{nk}\ge0,
+\]
+with a symmetric condition for a negative slope. If the opposite side is empty, the condition fails. A zero slope also rules out the product under the assumption on singletons. Computing the two maxima and scanning the catalog identifies $\mathcal Z_n^{\mathrm{irr}}$ in $O(J)$ time.
+
+Every line that guarantees a sale contains a minimal support of size at most two. By assumption this support is a pair. Both products lie outside $\mathcal Z_n^{\mathrm{irr}}$, leaving at most $M-2$ positions for products in that set. This gives $2y_n+z(\mathcal Z_n^{\mathrm{irr}})\le M$ at integer lines. For any $\mathcal A\subseteq\mathcal Z_n^{\mathrm{irr}}$ of size $M-1$, a line that guarantees a purchase omits at least one product in $\mathcal A$. Hence $y_n+z(\mathcal A)\le M-1$. Both inequalities hold when the purchase indicator is zero as well. Convexification gives \eqref{eq:directcompletionnew}. To separate the second family, take the $M-1$ largest marginals among the products outside all qualifying pairs. At $M=3$ a single pass suffices. If there is no qualifying pair, completeness of the minimal supports gives $y_n=0$.
+
+\subsection{An initial pair from the marginal solution}\label{sec:coupling}
+
+We start from a feasible point of~\eqref{eq:CH}. The scenario master alone can yield marginals outside the customer hulls.
+
+Suppose $M=2$ and $(\bs z,\bs y)$ is feasible in~\eqref{eq:CH}. Let $\bar F=N^{-1}\sum_n y_n$. Theorem~EC.5 shows how to choose a pair with share at least $\bar F^2/2$. Thus
+
+\begin{equation}\label{eq:roundbound}
+ \IP\ge\CH^2/2.
+\end{equation}
+
+Group nonzero projections by the lines through the origin that contain them, as in Section~\ref{sec:special}. Within a class, normalize the positive and negative marginal weights separately when both totals are positive. Also consider any product at the origin paired with another distinct product.
+
+We can select the pair deterministically by conditional expectation. In each class, choose the positive product with the highest expected SOC against the weighted negative side, then its best negative partner. Once the projections and feasible marginals are available, sorting customer thresholds gives the expectations and partner scores in $O(NJ\log J)$ operations across all classes. Finding the best product at the origin takes $O(NJ)$ operations.
+
+Rounding a point in the customer hull relaxation in this way gives the quadratic guarantee in~\eqref{eq:roundbound}. The exact search in Theorem~EC.1(ii) evaluates the relevant pairs directly.

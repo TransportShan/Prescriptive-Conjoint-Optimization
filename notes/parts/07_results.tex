@@ -1,0 +1,219 @@
+\section{Additional computational results}\label{ec:results}
+
+\subsection{Results by customer count and line size}
+
+Across the 2160 instances, the mean relative gap was 0.323\% for our method, 10.822\% for MILP, 6.054\% for BM2019, and 36.738\% for AJR2026. Table~\ref{tab:cells} gives results by $N$ and~$M$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Results for each customer count and line size}\label{tab:cells}
+\begingroup\linespread{1}\selectfont\footnotesize
+\setlength{\tabcolsep}{2.75pt}\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrrrrrr@{}}
+\toprule
+$N$ & $M$ & Method & Closed & {$g\le5\%$} & $\underline F$ & $\overline F$ & Gap & Mean s & Med. s \\
+\midrule
+30 & 2 & Proposed & 270 & 270 & 82.38 & 82.38 & 0.000 & 2.7 & 2.7 \\
+ &  & MILP & 55 & 64 & 76.93 & 91.98 & 15.506 & 2908.0 & 3510.4 \\
+ &  & BM2019 & 228 & 231 & 82.19 & 83.53 & 1.457 & 1288.6 & 505.5 \\
+ &  & AJR2026 & 179 & 182 & 69.27 & 84.00 & 17.035 & 1518.1 & 452.6 \\
+\addlinespace[4pt]
+30 & 3 & Proposed & 270 & 270 & 88.79 & 88.79 & 0.000 & 464.4 & 162.2 \\
+ &  & MILP & 96 & 140 & 84.60 & 92.47 & 8.049 & 2453.8 & 3510.4 \\
+ &  & BM2019 & 175 & 185 & 86.43 & 91.03 & 4.648 & 1857.1 & 1529.0 \\
+ &  & AJR2026 & 118 & 120 & 57.30 & 91.26 & 36.187 & 2172.2 & 3565.6 \\
+\addlinespace[4pt]
+30 & 4 & Proposed & 255 & 264 & 91.15 & 91.40 & 0.257 & 396.7 & 28.6 \\
+ &  & MILP & 146 & 201 & {88.53} & {92.62} & {4.159} & 1851.6 & 1623.3 \\
+ &  & BM2019 & 132 & 159 & 87.52 & 93.49 & 6.024 & 2173.4 & 3570.6 \\
+ &  & AJR2026 & 101 & 104 & 57.25 & 94.14 & 37.716 & 2415.9 & 3570.4 \\
+\addlinespace[4pt]
+30 & 5 & Proposed & 249 & 270 & 92.15 & 92.40 & 0.257 & 424.9 & 25.2 \\
+ &  & MILP & 186 & 231 & {89.96} & {92.65} & {2.730} & 1374.5 & 512.2 \\
+ &  & BM2019 & 102 & 145 & 88.01 & 94.88 & 6.953 & 2531.7 & 3570.8 \\
+ &  & AJR2026 & 79 & 87 & 62.88 & 95.12 & 32.869 & 2689.7 & 3570.5 \\
+\addlinespace[4pt]
+50 & 2 & Proposed & 270 & 270 & 79.92 & 79.92 & 0.000 & 3.5 & 3.4 \\
+ &  & MILP & 28 & 34 & 66.44 & 92.44 & 26.802 & 3179.7 & 3510.5 \\
+ &  & BM2019 & 211 & 219 & 79.59 & 81.39 & 2.014 & 1489.8 & 681.4 \\
+ &  & AJR2026 & 135 & 140 & 59.21 & 83.20 & 27.500 & 2016.3 & 3380.5 \\
+\addlinespace[4pt]
+50 & 3 & Proposed & 268 & 270 & 86.70 & 86.71 & 0.010 & 447.4 & 130.1 \\
+ &  & MILP & 55 & 82 & 77.38 & 92.26 & 15.329 & 2837.8 & 3510.6 \\
+ &  & BM2019 & 154 & 164 & {83.80} & {90.05} & {6.377} & 2040.1 & 2087.4 \\
+ &  & AJR2026 & 89 & 92 & 43.73 & 91.22 & 50.295 & 2509.3 & 3565.7 \\
+\addlinespace[4pt]
+50 & 4 & Proposed & 197 & 252 & 89.39 & 90.46 & 1.102 & 1222.5 & 252.2 \\
+ &  & MILP & 87 & 141 & {84.22} & {92.19} & {8.153} & 2517.7 & 3541.1 \\
+ &  & BM2019 & 118 & 127 & 83.30 & 92.97 & 9.829 & 2374.1 & 3570.8 \\
+ &  & AJR2026 & 76 & 78 & 46.89 & 93.91 & 48.370 & 2703.0 & 3570.5 \\
+\addlinespace[4pt]
+50 & 5 & Proposed & 208 & 250 & 90.93 & 91.86 & 0.961 & 1050.6 & 274.4 \\
+ &  & MILP & 119 & 179 & {86.56} & {92.30} & {5.844} & 2191.4 & 3540.9 \\
+ &  & BM2019 & 82 & 108 & 83.73 & 94.70 & 11.129 & 2688.4 & 3570.9 \\
+ &  & AJR2026 & 71 & 76 & 52.06 & 95.24 & 43.931 & 2800.3 & 3570.6 \\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tabnote{Each row summarizes 270 instances for a given $(N,M)$. The first two columns after Method give counts. The next three give the mean verified SOC, upper bound, and relative gap as percentages. Times are in seconds. Gaps below 0.0005\% round to 0.000.}
+\end{table}
+
+\clearpage
+\subsection{Time to completion and final gaps}\label{ec:attain}
+
+Our method closed the gap and returned a verified line within one minute on 1231 instances. The median run took 24.6 seconds, whereas the 90th percentile reached 2188.3 seconds. Table~\ref{tab:attainment} and Figure~\ref{fig:attain} report the distributions of run time and solution quality. Figure~\ref{fig:attain}(a) counts closed runs by their completion time, including the search and the final check of the line. Panel (b) compares each target with the gap recorded at the end of the selected run.
+
+\begin{table}[!htbp]
+\centering
+\caption{Completed runs by time limit and final gap}\label{tab:attainment}
+\begingroup\linespread{1}\selectfont\small
+\setlength{\tabcolsep}{3.25pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Closed by (s)} & \multicolumn{2}{c}{Final gap} & \multicolumn{3}{c}{Return time (s)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
+Method & 60 & 600 & 3600 & $\le1\%$ & $\le5\%$ & $\ge3500$ & 90th pct. & Max. \\
+\midrule
+Proposed & 1231 & 1777 & 1987 & 1989 & 2116 & 183 & 2188.3 & 3560.6 \\
+MILP & 361 & 589 & 772 & 772 & 1072 & 1379 & 3541.5 & 3596.0 \\
+BM2019 & 3 & 754 & 1202 & 1208 & 1338 & 961 & 3572.2 & 3579.9 \\
+AJR2026 & 387 & 661 & 848 & 848 & 879 & 1315 & 3570.7 & 3579.9 \\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tabnote{The first six numeric columns count instances out of 2160. Elapsed time includes initialization and verification. Gap thresholds apply to the final bounds of the selected run.}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/attainment.pdf}
+\PCOpanelcaptions{Instances closed by the indicated time (\%).}{Instances within the gap target (\%).}
+\caption{Cumulative shares of the 2160 instances by elapsed time and relative gap.}\label{fig:attain}
+\end{figure}
+
+For AJR2026, the 563 lines with zero verified share and a positive upper bound account for the jump of 26.06 percentage points at the 100\% target. BM2019 closed three gaps in the first minute and led the benchmarks in total closures by the end of the hour. The curves reflect how each implementation divided the available time between initialization and search.
+
+\FloatBarrier
+\subsection{Changes in the lower and upper bounds}\label{ec:decomp}
+
+Write $P$ for our method and $B$ for a benchmark. On each instance, the difference in interval widths is
+\[
+ (\overline F_B-\underline F_B)-(\overline F_P-\underline F_P)=(\underline F_P-\underline F_B)+(\overline F_B-\overline F_P).
+\]
+The terms measure the gain in verified share and the reduction in the upper bound. The identity applies to absolute widths. Since each method divides its relative gap by its own upper bound, Table~\ref{tab:paired} reports the relative gap difference separately.
+
+\begin{table}[!htbp]
+\centering
+\caption{Paired differences across the 2160 instances}\label{tab:paired}
+\begingroup\linespread{1}\selectfont\small
+\setlength{\tabcolsep}{2.55pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{1}{c}{Higher} & \multicolumn{4}{c}{Mean difference (pp)} & \multicolumn{3}{c}{Relative gap} & \multicolumn{1}{c}{Shorter} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}
+Reference & $\underline F$ & $\underline F$ & $\overline F$ & Width & Gap & Win & Tie & Loss & time \\
+\midrule
+MILP & {970} & {5.85} & {4.37} & {10.22} & {10.50} & {1360} & {784} & 16 & {1972} \\
+BM2019 & {722} & {3.35} & {2.26} & {5.62} & {5.73} & {949} & 1196 & 15 & {2111} \\
+AJR2026 & {1303} & {31.60} & {3.02} & {34.62} & {36.41} & {1312} & {832} & 16 & {2094} \\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tabnote{Positive differences favor our method. For $\underline F$, we subtract the benchmark from our result. For the other differences in percentage points (pp), we reverse the order. Wins, ties, and losses refer to our method. The tolerance is $2\times10^{-7}$ for shares and relative gaps. We compare elapsed times strictly.}
+\end{table}
+
+Our method matched or exceeded the verified SOC of each benchmark on all 2160 instances and closed every gap that a benchmark closed. A benchmark attained a smaller relative gap by more than the comparison tolerance only at $K=5$. The largest difference in its favor was below 0.00004 percentage points. When the attainable share is small, a fixed margin added to the upper bound has a larger proportional effect.
+
+\FloatBarrier
+\subsection{Adding a product to the same market}\label{ec:changes}
+
+Table~\ref{tab:changes} holds the customers and survey responses fixed and compares adjacent line sizes within each method. For MILP, expanding the line from four products to five reduced both the gap and the elapsed time on 121 of the 540 instances.
+
+\begin{table}[!htbp]
+\centering
+\caption{Adjacent line sizes compared within each method}\label{tab:changes}
+\begingroup\linespread{1}\selectfont\small
+\setlength{\tabcolsep}{2.9pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+Method & Change & $n$ & $\Delta g$ & Better & Tied & Worse & $\Delta t$ & Faster & Both \\
+\midrule
+Proposed & 2 to 3 & 540 & -0.005 & 0 & 538 & 2 & -452.8 & 24 & 0 \\
+ & 3 to 4 & 540 & -0.674 & 0 & 444 & 96 & -353.7 & 246 & 0 \\
+ & 4 to 5 & 540 & 0.070 & 71 & 432 & 37 & 71.8 & 254 & 42 \\
+\addlinespace[3pt]
+MILP & 2 to 3 & 540 & 9.465 & 376 & 113 & 51 & 398.0 & 252 & 178 \\
+ & 3 to 4 & {540} & {5.533} & 324 & 175 & {41} & {461.2} & {227} & 85 \\
+ & 4 to 5 & {540} & {1.869} & {215} & 273 & {52} & {401.7} & {305} & 121 \\
+\addlinespace[3pt]
+BM2019 & 2 to 3 & {540} & {-3.777} & 27 & 328 & {185} & {-559.4} & {146} & 14 \\
+ & 3 to 4 & {540} & {-2.414} & {120} & 249 & 171 & {-325.2} & 155 & 30 \\
+ & 4 to 5 & 540 & -1.115 & 138 & 198 & 204 & -336.3 & 216 & 78 \\
+\addlinespace[3pt]
+AJR2026 & 2 to 3 & 540 & -20.973 & 49 & 265 & 226 & -573.6 & 143 & 34 \\
+ & 3 to 4 & 540 & 0.199 & 135 & 271 & 134 & -218.7 & 79 & 19 \\
+ & 4 to 5 & 540 & 4.643 & 165 & 234 & 141 & -185.5 & 131 & 49 \\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tabnote{Each row compares adjacent line sizes on the same 540 combinations of $(N,T,K)$. A positive difference means that the larger line reduced the gap (percentage points) or time (seconds). The gap tolerance is $2\times10^{-7}$. The last column counts instances with a gap reduction above tolerance and a strictly shorter run.}
+\end{table}
+
+Before presolve, the MILP has $J+N+NJ+NK$ variables, of which $J+N$ are binary, and $NJ+2N(31)+2N+1$ constraints. Increasing $M$ changes the right-hand side of the cardinality constraint alone. A larger line can serve more customers and hence narrow the gap even if the upper bound stays loose. The recorded times also reflect differences in presolve, hardware, and solver interfaces.
+
+When the line grew from four products to five, mean time fell by 72 seconds for our method and 402 seconds for MILP. It rose by 336 seconds for BM2019 and 186 seconds for AJR2026 (Table~\ref{tab:balanced}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Results by product line size across the 2160 instances}\label{tab:balanced}
+\begingroup\linespread{1}\selectfont\footnotesize
+\setlength{\tabcolsep}{3.05pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Method & $M$ & Closed & $\underline F$ (\%) & $\overline F$ (\%) & Gap (\%) & Mean (s) & Median (s) \\
+\midrule
+Proposed & 2 & {540} & {81.15} & {81.15} & 0.000 & 3.1 & 3.0 \\
+ & 3 & {538} & 87.75 & {87.75} & 0.005 & {455.9} & {138.2} \\
+ & 4 & {452} & {90.27} & {90.93} & {0.679} & {809.6} & {88.4} \\
+ & 5 & {457} & {91.54} & {92.13} & {0.609} & {737.8} & {68.3} \\
+\addlinespace[2pt]
+MILP & 2 & {83} & {71.68} & {92.21} & 21.154 & {3043.9} & 3510.5 \\
+ & 3 & {151} & {80.99} & {92.36} & {11.689} & {2645.8} & 3510.5 \\
+ & 4 & {233} & {86.38} & {92.40} & {6.156} & {2184.7} & 3540.7 \\
+ & 5 & {305} & {88.26} & {92.48} & {4.287} & {1782.9} & {1229.0} \\
+\addlinespace[2pt]
+BM2019 & 2 & {439} & {80.89} & {82.46} & {1.735} & {1389.2} & {571.7} \\
+ & 3 & {329} & {85.12} & {90.54} & {5.513} & {1948.6} & {1755.5} \\
+ & 4 & {250} & {85.41} & {93.23} & {7.926} & {2273.7} & 3570.7 \\
+ & 5 & {184} & {85.87} & {94.79} & {9.041} & {2610.0} & 3570.8 \\
+\addlinespace[2pt]
+AJR2026 & 2 & {314} & {64.24} & {83.60} & {22.268} & {1767.2} & {1468.2} \\
+ & 3 & {207} & {50.51} & {91.24} & {43.241} & {2340.8} & 3565.6 \\
+ & 4 & {177} & {52.07} & {94.02} & {43.043} & {2559.5} & 3570.5 \\
+ & 5 & {150} & {57.47} & {95.18} & {38.400} & {2745.0} & 3570.6 \\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tabnote{Each row covers the same 540 combinations of $(N,T,K)$. We express the means of $\underline F$, $\overline F$, and the relative gap as percentages. The last two columns give mean and median times in seconds.}
+\end{table}
+
+\subsection{Open gaps and cut counts}\label{ec:stages}
+
+\begin{table}[!htbp]
+\centering
+\caption{Gap closure and use of cuts for $M=4$ and $M=5$}\label{tab:stages}
+\begingroup\linespread{1}\selectfont\small
+\setlength{\tabcolsep}{3.1pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ &  & \multicolumn{1}{c}{First stage} & \multicolumn{3}{c}{Scenario stage} & \multicolumn{3}{c}{Cut records} \\
+\cmidrule(lr){3-3}\cmidrule(lr){4-6}\cmidrule(l){7-9}
+$M$ & Cases & Closed & Entered & Closed & Open & Logs & Capacity & Joint \\
+\midrule
+4 & 540 & 384 & 156 & 68 & 88 & 151 & 3 & 64 \\
+5 & 540 & 410 & 130 & 47 & 83 & 123 & 0 & 41 \\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tabnote{The first stage solves the slot model. The last three columns count second-stage runs with detailed logs, runs that added capacity cuts, and runs that added joint cuts.}
+\end{table}
+
+At $M=4$, the slot model closed the gap on 384 instances and the scenario master on another 68 (Table~\ref{tab:stages}). At $M=5$, the corresponding counts were 410 and 47. Of the 171 open instances at these two line sizes, 135 had 50 customers. Both open three-product instances had 50 customers. The largest final gap across the 2160 instances was 13.744\%.
+
+Of the 286 instances with $M=4,5$ that entered LBBD, 274 have detailed cut logs. Three four-product runs each added one capacity inequality of the first type in~(8). Across 105 runs, the solver added 586 joint cuts of the form~(11). Of these, 568 used nonzero product prices and 18 used zero prices. The totals were 372 at $M=4$ and 214 at $M=5$.
+
+The first joint cut for $(N,M,T,K)=(50,3,1,22)$ was~(10). Customer IDs start at one. Product IDs start at zero and follow lexicographic level order, with the last attribute varying fastest. In the order recorded, the four scenarios concern customers 46, 47, 46, and 47. The corresponding purchasing sets contain 397, 1014, 823, and 1426 products. Exactly 1019 products belong to at least two sets. In that order, products 29, 36, 189, and 23 cover their respective scenarios and none of the other three. Product 442 covers all four. Section~5.3 uses these five products to illustrate a fractional selection. At the node where the solver generated the cut, its violation was 0.2037.

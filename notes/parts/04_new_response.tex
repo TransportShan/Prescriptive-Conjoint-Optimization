@@ -1,0 +1,175 @@
+\section{Updating a line after a new survey response}\label{sec:update}
+
+Algorithm~EC.1 takes a fixed questionnaire as input. When a customer answers one more question, the set of feasible partworths shrinks. A line that guaranteed a sale still does so. A scenario in which the customer rejected the line may become infeasible. We derive the change in the projected products and use it to decide which calculations carry over.
+
+Keep the previous questions and responses. Append a common question $\bs q_{K+1}$ with response $\hat r_{n,K+1}$ from each customer. Define
+\begin{equation}\label{eq:innovation}
+ \bs h=\bs H^\top\bs q_{K+1},\qquad
+ \zeta_n=\hat r_{n,K+1}-\bs q_{K+1}^\top\bs u_n^0.
+\end{equation}
+Suppose $\bs h\ne\bs0$. Let the columns of
+$\bs V\in\R^{\nu\times(\nu-1)}$ form a basis of $\ker(\bs h^\top)$. The new equality requires $\bs h^\top\bs\xi=\zeta_n$. Therefore
+\begin{equation}\label{eq:updatecoords}
+ \bs\xi=\frac{\zeta_n\bs h}{\bs h^\top\bs h}+\bs V\bs\xi^+,\qquad
+ \bs B^+=\bs V^\top\bs B,\qquad
+ \bs v_n^{0,+}=\bs v_n^0+
+      \frac{\zeta_n\bs B^\top\bs h}{\bs h^\top\bs h}.
+\end{equation}
+All customers share the new projections, while their responses determine the changes in the intercepts. If $\bs h=\bs0$, the new equation is redundant for a consistent response and gives an empty preference set for an inconsistent one. The update above applies when the new row is independent.
+
+Every previously feasible vector of weights remains feasible since
+$\bs B\bs\alpha=\bs0$ implies $\bs B^+\bs\alpha=\bs0$. By the same balance condition, the weighted utility satisfies
+\begin{equation}\label{eq:persist}
+ (\bs v_n^{0,+})^\top\bs\alpha=(\bs v_n^0)^\top\bs\alpha.
+\end{equation}
+Hence all existing purchase guarantees persist. New feasible weights may raise the worst-case utility of the line.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{theorem}[Updating a positive circuit after one response]\label{thm:binaryupdate}
+Let $\mathcal D$ be a positive circuit of size $k$ before the update, with unique normalized weights $\bs\alpha^0>0$. If $\bs h\notin\im(\bs B_{\mathcal D})$, the set of normalized balancing weights and all customer values on $\mathcal D$ remain unchanged.
+
+If $\bs h\in\im(\bs B_{\mathcal D})$, there is a unique vector $\bs w$ satisfying
+\begin{equation}\label{eq:w}
+ \bs B_{\mathcal D}\bs w=\bs h,\qquad \ee^\top\bs w=0.
+\end{equation}
+It has both positive and negative coordinates. Define
+\begin{equation}\label{eq:endpoints}
+ \vartheta_-=\max_{w_j>0}\frac{-\alpha_j^0}{w_j}<0,\qquad
+ \vartheta_+=\min_{w_j<0}\frac{-\alpha_j^0}{w_j}>0.
+\end{equation}
+The updated polytope of normalized weights on this support is
+\begin{equation}\label{eq:segment}
+ \mathcal W^+(\mathcal D)=
+ \{\bs\alpha^0+\vartheta\bs w:
+                       \vartheta_-\le\vartheta\le\vartheta_+\}.
+\end{equation}
+For each customer, the updated value is
+\begin{equation}\label{eq:binaryvalue}
+ v_n^+(\mathcal D)=v_n(\mathcal D)
+ +\max\{\vartheta_-\chi_n,\vartheta_+\chi_n\},
+ \qquad
+ \chi_n=(\bs v^0_{n,\mathcal D})^\top\bs w+\zeta_n.
+\end{equation}
+At either endpoint, deleting the zero coordinates leaves a positive circuit with at most $k-1$ products.
+\end{theorem}
+\end{minipage}\par
+
+\subsection{Proof of Theorem~\ref{thm:binaryupdate}}\label{app:thm:binaryupdate}
+
+\begin{proof}
+Minimality gives $\rank(\bs B_{\mathcal D})=k-1$ and
+$\ker(\bs B_{\mathcal D})=\spanop\{\bs\alpha^0\}$.
+The kernel of $\bs V^\top$ is $\spanop\{\bs h\}$. If $\bs h$ lies outside the column space of $\bs B_{\mathcal D}$, multiplication by $\bs V^\top$ is injective on this space. The normalized kernel stays the same and \eqref{eq:persist} preserves the score for every customer.
+
+Now suppose $\bs h$ lies in the column space. Choose any solution $\bs w'$ of $\bs B_{\mathcal D}\bs w'=\bs h$. Then
+$\bs w=\bs w'-(\ee^\top\bs w')\bs\alpha^0$
+satisfies \eqref{eq:w}. Two solutions of \eqref{eq:w} differ by a multiple of $\bs\alpha^0$. Since the solutions have the same sum, the multiple is zero. The condition $\bs h\ne\bs0$ implies that $\bs w$ is nonzero. Its coordinates sum to zero and hence include both signs.
+
+For any feasible normalized weights $\bs\alpha$ after the update, the equation
+$\bs V^\top\bs B_{\mathcal D}\bs\alpha=\bs0$
+implies $\bs B_{\mathcal D}\bs\alpha=\vartheta\bs h$ for some scalar $\vartheta$. Subtracting $\bs\alpha^0+\vartheta\bs w$ leaves a vector in the original kernel whose entries sum to zero. This vector vanishes. Nonnegativity restricts the scalar to the interval in \eqref{eq:endpoints}, proving \eqref{eq:segment}.
+
+Substituting \eqref{eq:updatecoords} gives
+\[
+ (\bs v_{n,\mathcal D}^{0,+})^\top
+       (\bs\alpha^0+\vartheta\bs w)
+ =v_n(\mathcal D)
+  +\vartheta\big((\bs v^0_{n,\mathcal D})^\top\bs w+\zeta_n\big).
+\]
+The objective is linear over the interval and attains its maximum at an endpoint, which proves \eqref{eq:binaryvalue}. Both endpoints are vertices of the new polytope of normalized weights. Each has at least one zero entry. Applying the positive-circuit characterization in \eqref{eq:circuitmax} gives the support bound.
+\end{proof}
+
+We solve \eqref{eq:w} once for all customers. Given the updated questionnaire geometry, dense elimination takes $O(\nu k^2+k^3)$ arithmetic operations and evaluating all customers takes another $O(Nk)$. The cost in bit operations also depends on the lengths of the rational entries.
+
+We keep both endpoints because the maximizing endpoint can differ across customers. Section~\ref{app:updateconsequences} gives the decomposition.
+
+When $\bs h\in\im(\bs B_{\mathcal D})$, the rank falls and \eqref{eq:binaryvalue} gives a response interval. If $v_n(\mathcal D)<0$, the customer can reject the products in the circuit exactly when
+\begin{equation}\label{eq:responseinterval}
+ -(\bs v^0_{n,\mathcal D})^\top\bs w-\frac{v_n(\mathcal D)}{\vartheta_-}
+ <\zeta_n<
+ -(\bs v^0_{n,\mathcal D})^\top\bs w-\frac{v_n(\mathcal D)}{\vartheta_+}.
+\end{equation}
+At either boundary of the interval, the customer buys. A circuit that already guaranteed a purchase retains that property at every consistent response.
+
+Multiparametric linear programs have piecewise-affine value functions \citep{Borrelli2003}. Here minimality of the original support and the addition of a single independent equation reduce the updated weight polytope to a segment when the rank drops. Its endpoints determine the response thresholds.
+
+In the one-customer example in Section~\ref{app:responseexample}, the same thresholds determine the optimal share over all four products. It equals $\IP^+(\zeta)=\Ind\{|\zeta|\ge3/10\}$ for $M=1$ or $M=2$. In general, \eqref{eq:binaryvalue} evaluates a fixed circuit, and the firm searches across lines to find the optimum.
+
+\subsection{Endpoint decomposition}\label{app:updateconsequences}
+
+The original vector of weights is a convex combination of the two endpoints,
+\begin{equation}\label{eq:endpointmix}
+ \bs\alpha^0=
+ \frac{\vartheta_+}{\vartheta_+-\vartheta_-}
+       (\bs\alpha^0+\vartheta_-\bs w)
+ +\frac{-\vartheta_-}{\vartheta_+-\vartheta_-}
+       (\bs\alpha^0+\vartheta_+\bs w).
+\end{equation}
+The larger endpoint value is at least the original score for each customer. Which endpoint gives that value depends on the customer's response.
+
+\subsection{An instance with an explicit optimal share}\label{app:responseexample}
+
+Consider a single customer and four attributes of sizes $(2,2,1,1)$. Fix all baseline partworths at $-1/10$ and take zero as the particular value for each of the two alternative levels. Comparing the product that uses both alternatives with the baseline product gives the response $1/5$.
+
+The old nullity is one. The alternative utility deviations are $\xi$ and $-\xi$. The two products that use one alternative each have intercept $-3/10$ and slopes one and minus one. Their circuit weights are $(1/2,1/2)$, with value $-3/10$.
+
+Next, compare the product using just the first alternative with the baseline product. A response of $1/10+\zeta$ fixes $\xi=\zeta$. The quantities in Theorem~\ref{thm:binaryupdate} are
+$h=1$, $\bs w=(1/2,-1/2)$, and $\vartheta_-=-1$, $\vartheta_+=1$. Hence
+\[
+ v^+(\mathcal D)=-3/10+|\zeta|.
+\]
+The full catalog has four products. The all-baseline and double-alternative utilities are $-2/5$ and $-1/5$. The other two utilities are $-3/10+\zeta$ and $-3/10-\zeta$. The new model is fully identified. For either $M=1$ or $M=2$, its global optimum is
+\begin{equation}\label{eq:closedresponse}
+ \IP^+(\zeta)=\Ind\{|\zeta|\ge3/10\}.
+\end{equation}
+Here we compared all products to obtain the optimal share. Equation \eqref{eq:binaryvalue} gives the updated value of a fixed circuit in the general case.
+
+A second instance shows how a new comparison can change the upper bound and the scenario rows. Take one customer, $M=1$, and attributes of sizes $(2,1,1,1)$. With the four anchors at $-1/10$, the alternative product has worst-case utility $-\infty$ and the optimal share is zero. A feasible scenario with alternative partworth $-7/10$ gives both products negative utility and implies $y_1\le0$. Now compare the alternative with the baseline and record a response of $7/5$. The partworth of the alternative becomes $13/10$, so its utility is one. The optimum rises to one, violating both the old upper bound and the old scenario row.
+
+\subsection{Reusing product lines and scenario inequalities}
+
+\begin{algorithm}[!tbp]
+\caption{Updating the search after one more question}\label{alg:continue}
+\KwIn{Results for the previous prefix, a new common question, and consistent responses.}
+\KwOut{Initial lines and scenario inequalities for the extended questionnaire.}
+Verify that all earlier questions, responses, and normalization equalities are unchanged\;
+Compute $\bs h$ and $\zeta_n$ from \eqref{eq:innovation}\;
+\If{$\bs h=\bs0$}{
+ Check $\zeta_n=0$ for all $n$ and keep the geometry, inequalities, and weights\;
+ Return the previous solution state\;
+}
+Update the common nullspace and customer base points using \eqref{eq:updatecoords}\;
+Keep the incumbent line and all weights that guarantee purchases\;
+\ForEach{stored circuit}{
+ Apply Theorem~\ref{thm:binaryupdate} and check the updated weights\;
+ Complete qualifying supports to obtain candidate starting lines\;
+}
+\ForEach{stored scenario row}{
+ Retain the row if a feasible scenario or the test in \eqref{eq:cutrepair} justifies it\;
+}
+Recheck products screened out under the previous preference sets\;
+Keep earlier upper bounds and exclusions only after verifying them for the new prefix\;
+Run Algorithm EC.1 with the verified lines and rows\;
+\end{algorithm}
+
+For each stored circuit, check the product IDs and normalized weights. Compute $\bs h$ and the residuals $\zeta_n$. If $\bs h$ lies outside the column space of the circuit, keep its scores. Otherwise solve \eqref{eq:w} and evaluate both endpoints with \eqref{eq:binaryvalue}. Store each set of weights with the corresponding product IDs.
+
+A set that guarantees a purchase and contains at most $M$ products can supply an initial line. If it contains $M$ products, \eqref{eq:binaryvalue} gives its updated value. For a smaller set, fill the vacant positions with distinct products. The score on the set gives a lower bound because the added products can form new positive circuits.
+
+A new response can also make other sets of products attractive. Evaluating the full line identifies these additional purchases and determines which customers can still reject the line. The scenario master bounds the new optimum.
+
+For nested, consistent questionnaire prefixes,
+$\Un^{\mathrm{eq},+}\subseteq\Un^{\mathrm{eq}}$.
+For any fixed line, both the worst-case utility and the purchase indicator are nondecreasing. Maximizing over lines therefore gives a nondecreasing optimal SOC. We carry forward the verified line and its purchase guarantees as a lower bound.
+
+An earlier scenario still justifies its inequality if its utility vector satisfies the new equation. If the equation rules out this vector, we can justify the same row with a new feasible vector $\bs u'$ satisfying
+\begin{equation}\label{eq:cutrepair}
+ \bs u'\in\Un^{\mathrm{eq},+},\qquad
+ (\bs u')^\top\bs s_j<0
+       \quad\text{for every }j\notin\mathcal J^+(\bar{\bs u}).
+\end{equation}
+Then $\mathcal J^+(\bs u')\subseteq\mathcal J^+(\bar{\bs u})$, so the new inequality implies the old one. Ties count as purchases, which explains the strict inequalities. To test \eqref{eq:cutrepair}, maximize a common margin capped at one. A positive optimum suffices to retain the row. Otherwise its validity remains undecided by this test.
+
+The example in Section~\ref{app:responseexample} shows why we check earlier upper bounds and exclusions again. A line that a customer could once reject can guarantee a purchase after the new response.
+
+The update uses the answer to a question already asked. Selecting the next question is a separate optimization problem. The pricing rule for PCO-RTL uses that formulation's dual variables. When comparing an update with a fresh solve, we count the time spent recomputing projections and checking the earlier rows.

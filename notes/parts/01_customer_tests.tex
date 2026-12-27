@@ -1,0 +1,236 @@
+\section{Evaluating a product line}\label{sec:geometry}
+
+The firm chooses $M$ products for $N$ customers. Attribute $a\in[A]$ takes values in $\mathcal L_a$, for a total of $L=\sum_a|\mathcal L_a|$ levels. We represent each feasible product by $\bs s_j\in\{0,1\}^L$, $j\in[J]$, where
+\[
+ \sum_{l\in\mathcal L_a}s_{jl}=1\quad(a\in[A]),
+ \qquad J=\prod_{a\in[A]}|\mathcal L_a|.
+\]
+The product matrix $\bs S$ has rows $\bs s_j^\top$, so $\bs S$ has dimension $J\times L$.
+
+Let $\mathcal I\subseteq[J]$ index the chosen products, with $|\mathcal I|=M$ and $J\ge M$. The rows of $\bs X$ list these products in any order. The basic slot formulation also allows repetitions. Under the attribute constraints alone, we can replace a duplicate by an unused product while keeping every distinct product in the original line. This preserves or raises the share of choice (SOC). Repeating the replacement gives $M$ distinct products, so the two formulations have the same optimal value when there are no extra costs or compatibility constraints.
+
+For customer $n$, let $\Un=\Un(\bs Q_n,\hat{\bs r}_n)$ be the nonempty polyhedron of partworths consistent with the responses. The inequalities defining this set may differ across customers. Define
+\begin{equation}\label{eq:linevalue}
+ v_n(\mathcal I)=\inf_{\bs u\in\Un}\max_{j\in\mathcal I}\bs u^\top\bs s_j,
+ \quad f_n(\mathcal I)=\Ind\{v_n(\mathcal I)\ge0\},
+ \quad F(\mathcal I)=\frac1N\sum_{n\in[N]} f_n(\mathcal I).
+\end{equation}
+A customer buys when some product gives at least the utility of the outside option, which is zero. Thus $f_n(\mathcal I)=1$ if customer $n$ buys for every utility vector in $\Un$.
+
+Write $z_j=\Ind\{j\in\mathcal I\}$ for the selection indicator and let $0\le y_n\le1$ denote the contribution of customer $n$ to the buyer count in the master. Scenario constraints give the exact hypograph of the purchase indicator at each integer line. The optimal SOC is $\IP=\max_{|\mathcal I|=M}F(\mathcal I)$.
+
+\subsection{Scenario inequalities}\label{sec:scenarios}
+
+A \emph{scenario} is one feasible utility vector for a customer. For a scenario $\bs u$, define
+\[
+ \mathcal J^+(\bs u)=\{j\in[J]:\bs u^\top\bs s_j\ge0\}.
+\]
+This set contains all products the customer would accept at the given utility vector. With $z_j$ indicating product selection, the master problem is
+\begin{equation}\label{eq:scmaster}
+\begin{aligned}
+ {\left[\mathrm{PCO\mbox{-}SC}\right]}\qquad
+ \max_{\bs z,\bs y}\quad &\frac1N\sum_{n\in[N]}y_n\\
+ \text{s.t.}\quad
+ &\sum_{j\in[J]}z_j=M,\qquad z_j\in\{0,1\}\quad(j\in[J]),\\
+ &0\le y_n\le1\quad(n\in[N]),\\
+ &y_n\le\sum_{j\in\mathcal J^+(\bs u)}z_j
+       \quad(n\in[N],\ \bs u\in\Un).
+\end{aligned}
+\end{equation}
+
+For a binary product vector selecting $\mathcal I$, the admissible purchase interval in \eqref{eq:scmaster} is $[0,f_n(\mathcal I)]$ for each customer $n$. The formulation therefore has optimal value $\IP$.
+
+For a candidate line $\mathcal I$, the customer test is the linear program
+\begin{equation}\label{eq:oracle}
+ \min_{\bs u,t}\ \ t
+ \quad\text{s.t.}\quad
+ \bs u\in\Un,\qquad
+ t\ge\bs s_j^\top\bs u\quad(j\in\mathcal I).
+\end{equation}
+The variables $\bs u$ and $t$ are continuous. The optimal value is $v_n(\mathcal I)$. Any feasible solution with a negative objective identifies a customer who can reject the line. A nonnegative optimum guarantees a purchase. If the objective is unbounded below, moving far enough along a descent ray from a feasible point gives a finite utility vector that makes all selected products strictly unattractive.
+
+For such a vector $\bar{\bs u}$, we add
+\begin{equation}\label{eq:failurecut}
+ y_n\le\sum_{j\in\mathcal J^+(\bar{\bs u})}z_j.
+\end{equation}
+The right-hand side includes every acceptable product in the catalog. The cut thus rules out the current purchase claim and applies to all subsequent lines.
+
+Inequality~\eqref{eq:failurecut} is a logic-based Benders feasibility cut \citep{HookerOttosson2003}. A single feasible vector that rules out the purchase supplies the entire row. For the robust product line design model, see \citet{BertsimasMisic2017}.
+
+At a fractional solution $(\bar{\bs z},\bar{\bs y})$, separation requires
+\begin{equation}\label{eq:fracsep}
+ \min_{\bs u\in\Un}\ \sum_{j\in[J]}\bar z_j
+             \Ind\{\bs u^\top\bs s_j\ge0\}.
+\end{equation}
+Applying \eqref{eq:oracle} to a rounded line can yield a valid inequality that the fractional point already satisfies. To find a violation at the fractional point, we use \eqref{eq:fracsep}. When $\nu=1$, the scan in Theorem~EC.1(i) solves this problem. In higher dimensions we may limit the search for fractional cuts. We still test each integer candidate.
+
+\subsection{Common survey equations}
+
+In metric paired comparison conjoint analysis (MPC-CA), suppose all customers answer the same questions. Their responses may differ. For each customer, the survey equations define a nonempty affine space
+\begin{equation}\label{eq:eqmodel}
+ \Un^{\mathrm{eq}}=\{\bs u:\eqQ\bs u=\eqr\}.
+\end{equation}
+We derive the following structural results under $\Un=\Un^{\mathrm{eq}}$.
+The matrix $\eqQ$ contains the common survey equations and the normalizations in the model, each appearing once. The indices $K_n$ and $K$ count questionnaire rows, so the augmented system may have a different row count.
+
+Choose $\bs u_n^0$ with $\eqQ\bs u_n^0=\eqr$. Let the columns of $\bs H\in\R^{L\times\nu}$ form a basis of $\ker\eqQ$, where
+\begin{equation}\label{eq:geometry}
+\begin{split}
+ \nu&=L-\rank(\eqQ),\qquad
+ \bs u=\bs u_n^0+\bs H\bs\xi,\quad \bs\xi\in\R^\nu,\\
+ v^0_{nj}&=(\bs u_n^0)^\top\bs s_j,\qquad
+ \bs b_j=\bs H^\top\bs s_j,\qquad
+ \bs B=[\bs b_1\ \cdots\ \bs b_J]=\bs H^\top\bs S^\top.
+\end{split}
+\end{equation}
+The number $\nu$ measures the dimension of the unidentified subspace. Its value is independent of the diameter of the utility set. A scenario specifies $\bs\xi$, giving product $j$ utility $v^0_{nj}+\bs b_j^\top\bs\xi$.
+
+Customers share the projected products $\bs b_j$ and differ in the intercepts $v^0_{nj}$. A change of base point shifts the coordinates while preserving the purchase decision at any given partworth vector and the worst-case value. If the left-hand sides of the survey equations vary across customers, we compute a basis and projections for each customer.
+
+For a line $\mathcal I$, the normalized weights form the polytope
+\begin{equation}\label{eq:W}
+ \mathcal W(\mathcal I)=
+ \{\bs\alpha\in\R^{|\mathcal I|}_+:
+       \ee^\top\bs\alpha=1,\ \bs B_{\mathcal I}\bs\alpha=\bs0\}.
+\end{equation}
+A vector $\bs\alpha$ in this set gives a convex combination of the selected products whose weighted utility is constant along every unidentified direction.
+
+By LP duality, the worst-case utility is
+\begin{equation}\label{eq:certificatevalue}
+ v_n(\mathcal I)=
+ \max_{\bs\alpha\in\mathcal W(\mathcal I)}
+       (\bs v^0_{n,\mathcal I})^\top\bs\alpha.
+\end{equation}
+We take the value to be $-\infty$ when $\mathcal W(\mathcal I)=\varnothing$. If the line guarantees a purchase, some vector of weights yields a nonnegative score with at most $\rank(\bs B_{\mathcal I})+1\le\nu+1$ positive entries.
+
+A nonempty set $\mathcal D$ is a \emph{positive circuit} of $\bs B$ if
+$\bs B_{\mathcal D}\bs\alpha=\bs0$ has a strictly positive solution, and no proper nonempty subset has such a solution. Let $\CC(\mathcal I)$ be the family of these sets contained in $\mathcal I$. A zero projected product is a singleton positive circuit.
+
+Each $\mathcal D\in\CC(\mathcal I)$ has a unique normalized vector of positive weights $\bs\alpha^{\mathcal D}$. To see why, subtract two distinct normalized vectors. Their difference is a nonzero direction that preserves both the total weight and the balance equations. Moving along it until the first weight reaches zero gives a positive dependence on a proper subset, contradicting minimality. By the same argument, the vertices of $\mathcal W(\mathcal I)$ are precisely the normalized circuit weights extended by zeros. Hence
+\begin{equation}\label{eq:circuitmax}
+ v_n(\mathcal I)=
+ \max_{\mathcal D\in\CC(\mathcal I)}
+       (\bs v^0_{n,\mathcal D})^\top\bs\alpha^{\mathcal D}.
+\end{equation}
+The maximum over an empty family is $-\infty$. The representation follows the positive-dependence argument in \citet{MuellerRegensburger2016}.
+
+\subsection{Thresholds, pairs, and triples}\label{sec:special}
+
+Suppose $\nu=1$. Write $b_j$ for the scalar projected product. For $b_j\ne0$, define its utility root
+$\xi_{nj}^{\mathrm{root}}=-v^0_{nj}/b_j$.
+
+Let $\mathcal J^0_n=\{j:b_j=0,\ v^0_{nj}\ge0\}$. The customer accepts product $j$ at or to the right of its root for $b_j>0$, and at or to the left for $b_j<0$. Every product in $\mathcal J^0_n$ guarantees a purchase on its own.
+
+A line $\mathcal I$ guarantees purchase for customer $n$ if and only if
+\begin{equation}\label{eq:root}
+ \mathcal I\cap\mathcal J^0_n\ne\varnothing
+ \quad\text{or}\quad
+ \min_{\substack{j\in\mathcal I\\b_j>0}}\xi_{nj}^{\mathrm{root}}
+ \le
+ \max_{\substack{j\in\mathcal I\\b_j<0}}\xi_{nj}^{\mathrm{root}}.
+\end{equation}
+The empty minimum and maximum are $+\infty$ and $-\infty$.
+
+To separate a fractional selection, we sort the roots and track the total selection weight of the acceptable products between successive roots. The same calculation gives a sparse extended formulation. Number the distinct roots in increasing order. Let $\mathcal R^+_{ng}$ and $\mathcal R^-_{ng}$ collect the products at root $g$ with positive and negative slopes, respectively. For the cumulative weights $c_{ng}$, impose
+\begin{equation}\label{eq:cumulative}
+\begin{split}
+ c_{n0}&=\sum_{j:b_j<0}z_j+\sum_{j\in\mathcal J^0_n}z_j,\\
+ c_{ng}&=c_{n,g-1}
+       +\sum_{j\in\mathcal R^+_{ng}}z_j
+       -\sum_{j\in\mathcal R^-_{ng}}z_j\qquad(g=1,\ldots,G_n),\\
+ y_n&\le c_{ng}\qquad(g=0,\ldots,G_n).
+\end{split}
+\end{equation}
+Here $G_n$ counts distinct roots. Projecting onto $(\bs z,y_n)$ gives the full one-dimensional scenario relaxation. The formulation uses $O(J)$ variables, rows, and nonzero coefficients per customer. The scan enforces the constraints of \eqref{eq:cumulative} as needed.
+
+Now consider $M=2$. A pair $\{j,k\}$ has feasible weights in $\mathcal W(\{j,k\})$ if and only if the segment joining $\bs b_j$ and $\bs b_k$ contains the origin. To guarantee a purchase, the weighted utility must also be nonnegative. The worst-case utility is
+\begin{equation}\label{eq:pair}
+ v_n(\{j,k\})=
+ \begin{cases}
+ \max\{v^0_{nj},v^0_{nk}\},&\bs b_j=\bs b_k=\bs0,\\
+ v^0_{nj},&\bs b_j=\bs0,\ \bs b_k\ne\bs0,\\
+ v^0_{nk},&\bs b_k=\bs0,\ \bs b_j\ne\bs0,\\
+ \displaystyle\frac{\omega_k v^0_{nj}+\omega_j v^0_{nk}}{\omega_j+\omega_k},
+   &\bs b_j=\omega_j\bs d_r,\ 
+     \bs b_k=-\omega_k\bs d_r,\ \omega_j,\omega_k>0,\\
+ -\infty,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The vectors $\bs d_r$ index distinct lines through the origin. We keep the original scales $\omega_j$ when computing the value.
+
+Let $\mathcal J^0=\{j:\bs b_j=\bs0\}$. On each line through the origin, group the remaining products by side into $\mathcal J_r^+$ and $\mathcal J_r^-$. We evaluate all pairs at the origin and all pairs on opposite sides of the same line. A product at the origin has the same value with any partner away from the origin. We therefore evaluate one such partner whenever one exists.
+
+For three products, the rank of the projection matrix determines which combinations to evaluate. Rank three leaves a trivial kernel. At rank two, at most one nonnegative kernel vector sums to one. At rank one, we check products at the origin and pairs on opposite rays. At rank zero, the largest intercept gives the value.
+
+\subsection{Product exchanges and repeated evaluations}
+
+Several customers may benefit from the same small positive circuit. Adding unused products until the line contains $M$ distinct products preserves those purchases. We evaluate the completed line to update the lower bound.
+
+When $\nu=1$, we store the two extreme roots in~\eqref{eq:root} and whether the line intersects $\mathcal J^0_n$. If an exchange removes a product that supplied an extreme root, we find the next extreme among the remaining products. We then compare the incoming product's root with the stored extremes.
+
+Theorem~EC.4(i) gives an example in which a customer needs both members of a pair. A single replacement can miss this gain. We therefore also consider replacing two products by two distinct products outside the line. Circuit scores guide the choice of replacements. We evaluate the entire line after each proposed exchange.
+
+A customer's weights remain feasible after an exchange if the line keeps their support. Otherwise we test other positive circuits. If the stored circuits leave the purchase unresolved, we solve~\eqref{eq:certificatevalue} on the new line.
+
+We store a scenario as the set of all products the customer accepts. Its inequality remains valid at later nodes while the partworth vector stays feasible.
+
+Section~\ref{app:directions} gives the number of common directions sufficient to preserve the values of all small lines and the number of rows needed to recover a single line's value. The default purchase tests use the original directions.
+
+\subsection{A finite set of scenarios}
+
+Under the common affine model \eqref{eq:eqmodel}, the proper hyperplanes for a fixed customer
+$v^0_{nj}+\bs b_j^\top\bs\xi=0$ divide $\R^\nu$ into open full-dimensional cells. The set of acceptable products is constant within each cell. Since ties count as purchases, the set at a boundary point contains the acceptable products of each adjacent cell. The corresponding cell inequality implies the boundary inequality.
+
+One representative per open cell therefore suffices. Constant utility functions contribute no proper hyperplanes. The arrangement has at most
+\begin{equation}\label{eq:cellbound}
+ \sum_{i=0}^{\min(\nu,J)}\binom Ji
+\end{equation}
+cells. For $\nu=0$, a single scenario suffices. The number of cells can grow rapidly with $\nu$.
+
+\subsection{Separating fractional solutions}\label{sec:activation}
+
+For a customer satisfying \eqref{eq:eqmodel}, consider the activation constraints in the catalog variables $\bs z$. At a fractional selection, define
+\begin{equation}\label{eq:activationfullnew}
+ \Phi_n^{\mathrm{act}}(\bs z)=
+ \max_{\bs\alpha}\left\{\ee^\top\bs\alpha:
+  \bs0\le\bs\alpha\le\bs z,\quad
+  \ee^\top\bs\alpha\le1,\quad
+  \bs B\bs\alpha=\bs0,\quad
+  (\bs v_n^0)^\top\bs\alpha\ge0\right\}.
+\end{equation}
+The inequality $y_n\le\Phi_n^{\mathrm{act}}(\bs z)$ links the total weight to the purchase indicator. For binary $\bs z$, it gives the exact purchase interval. Fractional selections can admit larger values than the scenario relaxation allows.
+
+A feasible dual consists of $\bs p_n^{\mathrm{act}}\ge\bs0$, $\rho_n^{\mathrm{act}}\ge0$, $\lambda_n^{\mathrm{act}}\ge0$, and unrestricted $\bs\eta_n^{\mathrm{act}}$, with
+\begin{equation}\label{eq:activationdualnew}
+ p_{nj}^{\mathrm{act}}+\rho_n^{\mathrm{act}}
+ +(\bs\eta_n^{\mathrm{act}})^\top\bs b_j
+ -\lambda_n^{\mathrm{act}}v^0_{nj}\ge1\qquad(j\in[J]).
+\end{equation}
+It gives $y_n\le\rho_n^{\mathrm{act}}+\sum_jp_{nj}^{\mathrm{act}}z_j$. If $\rho_n^{\mathrm{act}}<1$, binary product selection permits the stronger row
+\begin{equation}\label{eq:activationcappednew}
+ y_n\le\sum_j \min\left\{1,
+        \frac{p_{nj}^{\mathrm{act}}}{1-\rho_n^{\mathrm{act}}}\right\}z_j.
+\end{equation}
+A successful integer line permits a purchase indicator of one. This gives the normalization, and capping each coefficient at one preserves the inequality.
+
+Theorem~EC.2 compares the family~\eqref{eq:activationcappednew} with the scenario relaxation.
+
+An optimal dual point at modified capacities can miss a violated scenario. Taking all feasible dual points with $\rho_n^{\mathrm{act}}<1$ recovers the scenario relaxation in $(\bs z,y_n)$.
+
+The geometry of the products with positive selection weight can simplify separation.
+
+Suppose the nonzero projections with positive $z_j$ have linearly independent representatives $\bs d_1,\ldots,\bs d_q$ of their parallel classes. The map
+$\bs\xi\mapsto(\bs d_1^\top\bs\xi,\ldots,\bs d_q^\top\bs\xi)$
+is onto $\R^q$. Each class contributes a function of one scalar coordinate to the weighted count of acceptable products. We minimize these functions independently by scanning their roots, counting ties as purchases. The sum of the minima plus the weight of constant products with nonnegative utility gives the overall minimum. The second construction in the proof of Theorem~EC.2 adds one dependent class.
+
+We can run these tests first at a fractional node and spend the remaining time on other violated rows. Stopping the search early may leave a fractional violation. At an integer candidate we apply~\eqref{eq:oracle} or an equivalent exact test.
+
+The reductions in the proof of Theorem~EC.2 also apply with extra anchors and strictly positive weighted utility. Consider first the reduction from the minimum feedback arc set problem.
+
+Fix any number of attributes at least two. Give each additional attribute a single level with partworth $-1/10$. For $A$ attributes, set every arc level partworth to $(A-1)/10$. The principal arc intercepts stay at zero and the principal dummy utilities become $-A/10$. The free coordinates stay unchanged. Thus the construction applies to four attributes with a growing number of levels.
+
+To move the weighted utility above zero, increase the reference partworths of the two added arc levels by a fixed small $\delta>0$ and update their comparison responses. Their principal utilities become $\delta\pm(\xi_p-\xi_q)$, so their normalized weights give value $\delta$. The minimum scenario contribution remains $1/2$ and occurs at $|\xi_p-\xi_q|>\delta$. The reduction still applies.
+
+We can make the same changes in the reduction from Subset Sum.
+
+Add a fourth attribute with a single anchored level. To offset its contribution, increase the first-attribute partworths of the displayed-function levels $A_j$ and the added pair levels $P_+,P_-$ by $1/10$. Keep $A_0$ and all dummy partworths at $-1/10$. This preserves the principal functions and the nullspace dimension. Increasing both pair intercepts by $\delta=\varepsilon/4$ gives strictly positive weighted utility. We may choose a minimizer with $|\xi_1|>\delta$, so the pair still contributes $1/2$ at the minimum. The encodings have polynomial length in the binary Subset Sum input. This establishes NP-hardness for binary-encoded instances with variable $\nu$.
