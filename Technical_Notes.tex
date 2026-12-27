@@ -1,0 +1,95 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx,booktabs,enumitem,placeins,needspace,xcolor}
+\usepackage{caption,subcaption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{microtype}
+\usepackage[titles]{tocloft}
+\setlength{\cftsecnumwidth}{3.1em}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Prescriptive Conjoint Optimization. Technical Notes},pdfauthor={}}
+\renewcommand{\thesection}{S.\arabic{section}}
+\renewcommand{\theequation}{S.\arabic{equation}}
+\renewcommand{\thetable}{S.\arabic{table}}
+\renewcommand{\thefigure}{S.\arabic{figure}}
+\renewcommand{\thealgocf}{S.\arabic{algocf}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\thetheorem}{S.\arabic{theorem}}
+\renewcommand{\thelemma}{S.\arabic{lemma}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{1.4em}
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.88}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.7}
+\allowdisplaybreaks[1]
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\SetKwInput{KwIn}{Input}
+\SetKwInput{KwOut}{Output}
+\SetAlFnt{\small}
+\SetAlCapFnt{\small}
+\DontPrintSemicolon
+\newcommand{\PCOpanelcaptions}[3][.5\linewidth]{\par\nointerlineskip\begingroup
+  \captionsetup[subfigure]{font=small,size=small,skip=5pt,justification=centering}\begin{subfigure}[t]{#1}\caption{#2}\end{subfigure}\begin{subfigure}[t]{#1}\caption{#3}\end{subfigure}\par\vspace{4pt}\endgroup}
+\newcommand{\tabnote}[1]{\par\vspace{4pt}\begin{minipage}{\linewidth}\linespread{1}\footnotesize\raggedright\emph{Note.} #1\end{minipage}}
+\def\R{\mathbb R}\def\bs#1{\boldsymbol{#1}}
+\def\ee{\bs e}\def\Ind{\mathbf 1}
+\def\rank{\operatorname{rank}}\def\conv{\operatorname{conv}}
+\def\supp{\operatorname{supp}}\def\im{\operatorname{im}}
+\def\row{\operatorname{row}}\def\spanop{\operatorname{span}}
+\def\IP{F_{\mathrm{IP}}}\def\CH{F_{\mathrm{CH}}}
+\def\eqQ{\bs Q^{\mathrm{eq}}}
+\def\eqr{\hat{\bs r}_n^{\mathrm{eq}}}
+\def\Un{\mathcal U_n}
+\def\CC{\mathcal C^{\mathrm{circ}}}
+\def\epsalg{\varepsilon_{\mathrm{alg}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\large Prescriptive Conjoint Optimization}\par
+\vspace{6pt}
+\noindent{\LARGE\bfseries Technical Notes}\par
+\vspace{6pt}\hrule\vspace{12pt}
+\noindent A firm chooses one product line for all customers. To count a customer in the guaranteed share of choice, we check that every partworth vector consistent with the survey responses makes at least one product acceptable. We derive purchase tests and inequalities that tighten the master problem. Sections~\ref{sec:update} and~\ref{app:directions} show how to update the tests after a new response and how to reduce the dimension of the search.
+
+We compared four methods on 2160 instances, each with a fixed questionnaire. Sections~\ref{ec:design}--\ref{ec:verification} report the results and explain how we checked each line. The pilot studies (Section~\ref{sec:pilots}) guided the choice of formulation and search procedure. The maps in Section~\ref{ec:maps} show the gap and computation time for each instance.
+
+References prefixed by S point to these notes and those prefixed by EC to the e-companion. Unprefixed references point to the article.
+\tableofcontents
+\vfill
+\noindent\small The Python package solves the survey instances. The accompanying scripts use the recorded product lines and bounds to check purchases, rebuild the tables, and draw the five figures.
+\normalsize
+\clearpage
+\input{notes/parts/01_customer_tests}
+\FloatBarrier\Needspace{10\baselineskip}
+\input{notes/parts/02_capacity}
+\FloatBarrier\Needspace{10\baselineskip}
+\input{notes/parts/03_joint_cuts}
+\FloatBarrier
+\input{notes/parts/04_new_response}
+\FloatBarrier\Needspace{10\baselineskip}
+\input{notes/parts/05_compression}
+\FloatBarrier\Needspace{10\baselineskip}
+\input{notes/parts/06_design}
+\FloatBarrier\Needspace{10\baselineskip}
+\input{notes/parts/07_results}
+\FloatBarrier\Needspace{10\baselineskip}
+\input{notes/parts/08_checks}
+\clearpage
+\input{notes/parts/09_pilot_studies}
+\clearpage
+\input{notes/parts/10_maps}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainnat}
+\bibliography{notes/references}
+\end{document}

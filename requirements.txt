@@ -1,0 +1,6 @@
+numpy>=1.26,<3
+scipy>=1.11,<2
+threadpoolctl>=3.6,<4
+gurobipy>=11,<14
+pandas>=2.1
+matplotlib>=3.8
