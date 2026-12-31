@@ -25,9 +25,9 @@ A line with $\underline F=0<\overline F$ has a relative gap of 100\%. This happe
 
 \subsection{Run selection and computation time}\label{ec:settings}
 
-We allowed 3600 seconds per run, including initialization and verification. For each method and instance, we selected the run with the smallest relative gap. We broke ties by elapsed time and then by run identifier. We took the product line, bounds, and time from that run. The longest selected run lasted 3595.998 seconds. Elapsed time excludes queueing and earlier attempts. Across the 1080 two- and three-product AJR2026 instances, the scheduler recorded an average of 7.39 seconds more than the internal timer.
+We allowed 3600 seconds per run, including initialization and verification. For each method and instance, we selected the run with the smallest relative gap. We broke ties by elapsed time and then by run identifier. We took the product line, bounds, and time from that run. The longest selected run lasted 3595.998 seconds. Elapsed time excludes queueing and earlier attempts. We report elapsed times as descriptive statistics for the archived runs.
 
-Our method used one thread for $M=2$, one or six for $M=3$, and two for $M=4,5$. We solved the direct MILP with Python and Gurobi on one thread for $M=2,3$. For $M=4,5$, we used AMPL and Gurobi with one or four threads on a shared server. BM2019 and AJR2026 both used Python and Gurobi with a 300-second initialization limit. BM2019 ran on one thread throughout. AJR2026 used one, two, or ten threads for $M=2,3$ and one for $M=4,5$. For $M=4,5$, we ran up to ten instances at a time for our method and twenty for each of BM2019 and AJR2026. The tables report elapsed times from the respective launchers.
+BM2019 and AJR2026 each had a 300-second initialization limit.
 
 Of the 540 pair searches, 531 exhausted the candidate pairs and nine found a line that served every customer. For $M=4,5$, initialization had a limit of 300 seconds in 64 selected runs and 600 seconds in 1016. The scenario master could use the time remaining when the slot model returned.
 

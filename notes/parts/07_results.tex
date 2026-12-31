@@ -155,7 +155,7 @@ AJR2026 & 2 to 3 & 540 & -20.973 & 49 & 265 & 226 & -573.6 & 143 & 34 \\
 \tabnote{Each row compares adjacent line sizes on the same 540 combinations of $(N,T,K)$. A positive difference means that the larger line reduced the gap (percentage points) or time (seconds). The gap tolerance is $2\times10^{-7}$. The last column counts instances with a gap reduction above tolerance and a strictly shorter run.}
 \end{table}
 
-Before presolve, the MILP has $J+N+NJ+NK$ variables, of which $J+N$ are binary, and $NJ+2N(31)+2N+1$ constraints. Increasing $M$ changes the right-hand side of the cardinality constraint alone. A larger line can serve more customers and hence narrow the gap even if the upper bound stays loose. The recorded times also reflect differences in presolve, hardware, and solver interfaces.
+Before presolve, the MILP has $J+N+NJ+NK$ variables, of which $J+N$ are binary, and $NJ+2N(31)+2N+1$ constraints. Increasing $M$ changes the right-hand side of the cardinality constraint alone. A larger line can serve more customers and hence narrow the gap even if the upper bound stays loose.
 
 When the line grew from four products to five, mean time fell by 72 seconds for our method and 402 seconds for MILP. It rose by 336 seconds for BM2019 and 186 seconds for AJR2026 (Table~\ref{tab:balanced}).
 
