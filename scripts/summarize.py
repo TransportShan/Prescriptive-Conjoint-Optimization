@@ -173,9 +173,6 @@ def main():
         write_table(label, summary(x, ["method"] + fields))
     write_table("large_lines", summary(x[x.M >= 4], ["method"]))
     write_table("by_survey", summary(x[(x.M >= 4) & (x.method == "Proposed")], ["N", "K"]))
-    write_table(
-        "threads", x.groupby(["method", "M", "threads"]).size().reset_index(name="records")
-    )
     evidence = []
     for method, r in x.groupby("method", sort=False):
         full = r.buyers.eq(r.N)
