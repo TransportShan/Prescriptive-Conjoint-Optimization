@@ -29,7 +29,7 @@ def main():
     parser.add_argument("--k", type=int, metavar="K", help="Number of equations, 5 through 31")
     parser.add_argument("--all", action="store_true", help="Run all 2160 cases")
     parser.add_argument(
-        "--list", action="store_true", help="Print the selected cases and settings"
+        "--list", action="store_true", help="Print case IDs, routes, and slot limits"
     )
     parser.add_argument(
         "--time-limit",
@@ -77,7 +77,7 @@ def main():
         if case.route == "hybrid" and args.slot_seconds:
             options["slot_seconds"] = args.slot_seconds
         if args.list:
-            print(case.case_id, case.route, options["threads"], options["slot_seconds"])
+            print(case.case_id, case.route, options["slot_seconds"])
             continue
         print(f"[{i}/{len(cases)}] {case.case_id}  {case.route}", flush=True)
         result = solve(*case.inputs(panels), **options, time_limit=args.time_limit)

@@ -17,7 +17,6 @@ class Case:
     T: int
     K: int
     route: str
-    threads: int
     slot_seconds: int
 
     def inputs(self, panels):
@@ -28,7 +27,6 @@ class Case:
         return dict(
             name=self.case_id,
             route=self.route,
-            threads=self.threads,
             slot_seconds=self.slot_seconds,
         )
 
@@ -43,11 +41,7 @@ def read_cases(folder=DATA):
             if row["case_id"] != name or (n, m, t, k) not in grid:
                 raise ValueError(f"Unexpected case {row['case_id']}")
             grid.remove((n, m, t, k))
-            cases.append(
-                Case(
-                    name, n, m, t, k, row["route"], int(row["threads"]), int(row["slot_seconds"])
-                )
-            )
+            cases.append(Case(name, n, m, t, k, row["route"], int(row["slot_seconds"])))
     if grid:
         raise ValueError(f"Missing settings for {len(grid)} cases")
     return cases
